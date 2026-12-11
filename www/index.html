@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="JobHunt" />
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Ccircle cx='39' cy='13.5' r='5.2' fill='%23FAF8F5'/%3E%3Cpath d='M28.5 21.5 L40.5 21.5 L36.5 37 L24.5 35 Z' fill='%23FAF8F5'/%3E%3Cpath d='M34.2 21.5 L36.4 21.5 L33.2 32.5 L31.2 32.5 Z' fill='%231C1917'/%3E%3Cpath d='M28 24 L19.5 29.5 L16 25' stroke='%23FAF8F5' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M38.5 24 L45.5 30.5 L49 34' stroke='%23FAF8F5' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M34.5 36 L43.5 44 L48 54.5' stroke='%23FAF8F5' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M26.5 35 L20.5 45.5 L13.5 48.5' stroke='%23FAF8F5' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='44' y='34' width='14' height='10.5' rx='2.2' fill='%231C1917' stroke='%23FAF8F5' stroke-width='1.6'/%3E%3Cpath d='M48.2 34 V31.5 C48.2 30.7 48.9 30 49.7 30 H52.3 C53.1 30 53.8 30.7 53.8 31.5 V34' stroke='%23FAF8F5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2410C'/%3E%3Ccircle cx='39' cy='13.5' r='5.2' fill='%23FAF8F5'/%3E%3Cpath d='M28.5 21.5 L40.5 21.5 L36.5 37 L24.5 35 Z' fill='%23FAF8F5'/%3E%3Cpath d='M34.2 21.5 L36.4 21.5 L33.2 32.5 L31.2 32.5 Z' fill='%231C1917'/%3E%3Cpath d='M28 24 L19.5 29.5 L16 25' stroke='%23FAF8F5' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M38.5 24 L45.5 30.5 L49 34' stroke='%23FAF8F5' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M34.5 36 L43.5 44 L48 54.5' stroke='%23FAF8F5' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M26.5 35 L20.5 45.5 L13.5 48.5' stroke='%23FAF8F5' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='44' y='34' width='14' height='10.5' rx='2.2' fill='%231C1917' stroke='%23FAF8F5' stroke-width='1.6'/%3E%3Cpath d='M48.2 34 V31.5 C48.2 30.7 48.9 30 49.7 30 H52.3 C53.1 30 53.8 30.7 53.8 31.5 V34' stroke='%23FAF8F5' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+  <title>JobHunt</title>
+
+  <style>
+    /* =========================================================================
+       1. WARM EDITORIAL NOTEBOOK TOKENS (100% Self-Contained Offline)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #F3EFEA;
+      --bg-paper: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2EDE4;
+      --bg-hover: #EAE3D7;
+      --text-ink: #1C1917;
+      --text-secondary: #57534E;
+      --text-muted: #6B645C;
+      --border-hairline: #E7E2DA;
+      --border-strong: #D6CFC4;
+
+      --accent-terracotta: #C2410C;
+      --accent-terracotta-hover: #9A3412;
+      --accent-terracotta-soft: #FFF7ED;
+      --accent-terracotta-border: #FED7AA;
+
+      --accent-sage: #15803D;
+      --accent-sage-soft: #F0FDF4;
+      --accent-sage-border: #BBF7D0;
+
+      --accent-ochre: #B45309;
+      --accent-ochre-soft: #FFFBEB;
+      --accent-ochre-border: #FDE68A;
+
+      --accent-plum: #6D28D9;
+      --accent-plum-soft: #F5F3FF;
+      --accent-plum-border: #DDD6FE;
+
+      --accent-crimson: #B91C1C;
+      --accent-crimson-soft: #FEF2F2;
+      --accent-crimson-border: #FECACA;
+
+      /* Elevated Floating Pill Navigation Dock Tokens */
+      --pill-dock-bg: rgba(255, 255, 255, 0.96);
+      --pill-dock-border: #E7E2DA;
+      --pill-dock-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
+      --pill-active-bg: #C2410C;
+      --pill-active-border: #C2410C;
+      --pill-active-text: #FAF8F5;
+      --pill-active-icon: #FAF8F5;
+      --pill-hover-bg: #F5EFE6;
+
+      /* Snackbar Toast Tokens */
+      --toast-bg: #292420;
+      --toast-text: #FAF8F5;
+      --toast-undo-bg: #C2410C;
+      --toast-undo-text: #FFFFFF;
+
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 12px rgba(28, 25, 23, 0.03);
+      --shadow-float: 0 8px 24px rgba(194, 65, 12, 0.28);
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg-canvas: #141210;
+      --bg-paper: #171412;
+      --bg-card: #1E1B18;
+      --bg-subtle: #26211D;
+      --bg-hover: #38322C;
+      --text-ink: #F5F2EB;
+      --text-secondary: #D6D3CD;
+      --text-muted: #A8A096;
+      --border-hairline: #302B26;
+      --border-strong: #4A423A;
+
+      --accent-terracotta: #EA580C;
+      --accent-terracotta-hover: #F97316;
+      --accent-terracotta-soft: #2E190E;
+      --accent-terracotta-border: #7C2D12;
+
+      --accent-sage: #22C55E;
+      --accent-sage-soft: #0F2617;
+      --accent-sage-border: #14532D;
+
+      --accent-ochre: #F59E0B;
+      --accent-ochre-soft: #291D0A;
+      --accent-ochre-border: #78350F;
+
+      --accent-plum: #A78BFA;
+      --accent-plum-soft: #1E1633;
+      --accent-plum-border: #4C1D95;
+
+      --accent-crimson: #F87171;
+      --accent-crimson-soft: #2B1111;
+      --accent-crimson-border: #7F1D1D;
+
+      /* Dark Mode Floating Pill Dock Tokens */
+      --pill-dock-bg: rgba(30, 27, 24, 0.94);
+      --pill-dock-border: #302B26;
+      --pill-dock-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --pill-active-bg: #EA580C;
+      --pill-active-border: #EA580C;
+      --pill-active-text: #FAF8F5;
+      --pill-active-icon: #FAF8F5;
+      --pill-hover-bg: #26211D;
+
+      /* Dark Mode Snackbar Toast Tokens */
+      --toast-bg: #26211D;
+      --toast-text: #FAF8F5;
+      --toast-undo-bg: #F97316;
+      --toast-undo-text: #141210;
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. LAYOUT SHELL & STICKY EDITORIAL HEADER
+       ========================================================================= */
+    .app-shell {
+      min-height: 100vh;
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: var(--bg-paper);
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-paper);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: #C2410C;
+      color: #FAF8F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.24);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover, .icon-btn:active {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.accent {
+      background-color: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta-border);
+    }
+
+    /* =========================================================================
+       3. COMPACT INDEX SUMMARY STRIP
+       ========================================================================= */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-cell {
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .stat-cell:active { transform: scale(0.98); }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-ink);
+      margin-top: 1px;
+      display: block;
+    }
+
+    .stat-cell.terracotta .stat-value { color: var(--accent-terracotta); }
+    .stat-cell.sage .stat-value { color: var(--accent-sage); }
+    .stat-cell.ochre .stat-value { color: var(--accent-ochre); }
+
+    /* =========================================================================
+       4. SEARCH, OVERDUE (>3 DAYS) & STATUS FILTER BAR
+       ========================================================================= */
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 30px 8px 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--accent-terracotta); }
+
+    .clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+    }
+
+    .stale-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .stale-btn.active {
+      background-color: var(--accent-ochre-soft);
+      border-color: var(--accent-ochre);
+      color: var(--accent-ochre);
+    }
+
+    .chip-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-top: 9px;
+      padding-bottom: 2px;
+    }
+
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip.active {
+      background-color: var(--accent-terracotta);
+      color: #FAF8F5;
+      border-color: var(--accent-terracotta);
+    }
+
+    /* =========================================================================
+       5. MAIN JOB LEDGER LIST & INDEX CARDS
+       ========================================================================= */
+    .ledger-main {
+      flex: 1;
+      padding: 14px 16px 168px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .job-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease;
+    }
+
+    .job-card.stale {
+      border-color: var(--accent-ochre);
+      background-image: linear-gradient(to right, var(--accent-ochre-soft) 0%, var(--bg-card) 18%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .stage-select {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .time-stamp {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .overdue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+      border: 1px solid var(--accent-ochre-border);
+      cursor: pointer;
+    }
+
+    .job-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-ink);
+    }
+
+    .job-company {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-select {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-ink);
+      cursor: pointer;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .status-select.st-apply {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .status-select.st-applied {
+      background-color: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta-border);
+    }
+
+    .status-select.st-interview {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      border-color: var(--accent-sage-border);
+    }
+
+    .status-select.st-offer {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      border-color: var(--accent-sage);
+    }
+
+    .status-select.st-hold {
+      background-color: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+      border-color: var(--accent-ochre-border);
+    }
+
+    .status-select.st-rejected {
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+      border-color: var(--accent-crimson-border);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .meta-pill.salary {
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      border-color: var(--accent-sage-border);
+      font-weight: 600;
+    }
+
+    .meta-pill.contact {
+      background-color: var(--accent-plum-soft);
+      color: var(--accent-plum);
+      border-color: var(--accent-plum-border);
+      font-weight: 600;
+    }
+
+    .meta-pill.warn {
+      background-color: var(--accent-ochre-soft);
+      color: var(--accent-ochre);
+      border-color: var(--accent-ochre-border);
+      font-weight: 700;
+    }
+
+    .note-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background-color: var(--bg-paper);
+      border-left: 3px solid var(--accent-terracotta);
+      border-top: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .card-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background-color: var(--accent-sage);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--text-ink);
+      border: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-advance {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background-color: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta);
+      border: 1px solid var(--accent-terracotta-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .mini-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mini-icon-btn:hover { background-color: var(--bg-subtle); color: var(--text-ink); }
+    .mini-icon-btn.danger:hover { background-color: var(--accent-crimson-soft); color: var(--accent-crimson); }
+
+    /* =========================================================================
+       6. ELEVATED FLOATING PILL DOCK, ICON-ONLY FAB & SLIDE-TO-DISMISS TOAST
+       ========================================================================= */
+    .fab-add {
+      position: fixed;
+      bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+      right: 18px;
+      z-index: 35;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 16px;
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .fab-add:hover {
+      background-color: var(--accent-terracotta-hover);
+    }
+
+    @media (min-width: 540px) {
+      .fab-add {
+        right: calc(50% - 260px + 18px);
+      }
+    }
+
+    .fab-add:active { transform: scale(0.95); }
+
+    /* Standard Mobile Snackbar Toast positioned cleanly above Floating Pill Dock */
+    .toast-banner {
+      position: fixed;
+      bottom: calc(102px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translate3d(-50%, 0, 0);
+      z-index: 48;
+      width: calc(100% - 28px);
+      max-width: 484px;
+      min-height: 48px;
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+      will-change: transform, opacity;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .toast-banner.dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .toast-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .toast-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast-undo-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background-color: var(--toast-undo-bg);
+      color: var(--toast-undo-text);
+      border: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .toast-undo-btn:active {
+      transform: scale(0.95);
+      opacity: 0.9;
+    }
+
+    /* Elevated Floating Pill Bottom Navigation Dock */
+    .floating-pill-nav {
+      position: fixed;
+      bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      z-index: 32;
+      background-color: var(--pill-dock-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--pill-dock-border);
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: var(--pill-dock-shadow);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 4px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:hover:not(.active) {
+      background-color: var(--pill-hover-bg);
+      color: var(--text-ink);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-btn.active {
+      background-color: var(--pill-active-bg);
+      border-color: var(--pill-active-border);
+      color: var(--pill-active-text);
+    }
+
+    .nav-btn.active .nav-icon-wrap svg {
+      color: var(--pill-active-icon);
+    }
+
+    .nav-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      margin-bottom: 2px;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: -5px;
+      right: -13px;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      line-height: 1.35;
+    }
+
+    .nav-btn.active .nav-badge {
+      background-color: rgba(255, 255, 255, 0.22);
+      color: #FAF8F5;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       7. 3-REGION PINNED MODALS & SHEETS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(20, 18, 16, 0.62);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 540px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px 22px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (min-width: 540px) {
+      .modal-sheet { border-radius: 20px; }
+    }
+
+    .modal-header {
+      flex-shrink: 0;
+      padding: 16px 18px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .modal-body {
+      flex: 1;
+      min-height: 0;
+      padding: 16px 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+
+    .modal-footer {
+      flex-shrink: 0;
+      padding: 12px 18px;
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .field-input:focus { border-color: var(--accent-terracotta); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 440px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .choice-pill {
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .choice-pill.selected {
+      background-color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 2;
+      padding: 12px 16px;
+      border-radius: 11px;
+      border: none;
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-terracotta-hover);
+    }
+
+    /* =========================================================================
+       8. TAILORED EMPTY-STATE WIDGETS
+       ========================================================================= */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      margin: auto 0;
+      width: 100%;
+      background-color: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .backup-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app" class="app-shell">
+
+    <!-- Sticky Editorial Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-monogram" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Head -->
+              <circle cx="39" cy="13.5" r="5.2" fill="#FAF8F5" />
+              <!-- Formal Suit Jacket Torso -->
+              <path d="M28.5 21.5 L40.5 21.5 L36.5 37 L24.5 35 Z" fill="#FAF8F5" />
+              <!-- Formal Tie & Lapel Accent -->
+              <path d="M34.2 21.5 L36.4 21.5 L33.2 32.5 L31.2 32.5 Z" fill="#1C1917" />
+              <!-- Trailing Arm -->
+              <path d="M28 24 L19.5 29.5 L16 25" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Forward Arm Carrying Briefcase -->
+              <path d="M38.5 24 L45.5 30.5 L49 34" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Forward Striding Dress Trouser Leg -->
+              <path d="M34.5 36 L43.5 44 L48 54.5" stroke="#FAF8F5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Trailing Striding Dress Trouser Leg -->
+              <path d="M26.5 35 L20.5 45.5 L13.5 48.5" stroke="#FAF8F5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Formal Briefcase / Suitcase -->
+              <rect x="44" y="34" width="14" height="10.5" rx="2.2" fill="#1C1917" stroke="#FAF8F5" stroke-width="1.6" />
+              <path d="M48.2 34 V31.5 C48.2 30.7 48.9 30 49.7 30 H52.3 C53.1 30 53.8 30.7 53.8 31.5 V34" stroke="#FAF8F5" stroke-width="1.6" />
+            </svg>
+          </div>
+          <h1 class="brand-title">JobHunt</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-install-pwa" type="button" class="icon-btn accent hidden" title="Install App" aria-label="Install JobHunt">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+
+          <button id="theme-btn" type="button" class="icon-btn" aria-label="Switch paper or night ink mode"></button>
+
+          <button id="btn-open-settings" type="button" class="icon-btn" aria-label="Ledger Backup and Data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Index Summary Strip -->
+      <div id="stats-bar" class="stats-strip"></div>
+
+      <!-- Search & Overdue >3 Days Filter -->
+      <div class="search-row">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search role, company, location, contact..."
+            class="search-input"
+          />
+          <button id="clear-search-btn" type="button" class="clear-btn hidden" aria-label="Clear search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+          </button>
+        </div>
+
+        <button id="btn-stale-filter" type="button" class="stale-btn" title="Show applications waiting > 3 days">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="stale-count-badge">0</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Status Filter Pills -->
+      <div id="status-filter-bar" class="chip-bar no-scrollbar"></div>
+    </header>
+
+    <!-- Main Scrollable Job Ledger -->
+    <main id="job-list-container" class="ledger-main"></main>
+
+    <!-- Icon-Only Floating Action Button -->
+    <button id="fab-add-btn" type="button" aria-label="New Lead" title="New Lead" class="fab-add">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+
+    <!-- Elevated Floating Pill Bottom Navigation Dock -->
+    <nav class="floating-pill-nav" aria-label="Pipeline sections">
+      <button type="button" data-tab="apply" class="nav-btn">
+        <span class="nav-icon-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span id="badge-apply" class="nav-badge">0</span>
+        </span>
+        <span class="nav-label">Apply Today</span>
+      </button>
+
+      <button type="button" data-tab="followup" class="nav-btn">
+        <span class="nav-icon-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="badge-followup" class="nav-badge">0</span>
+        </span>
+        <span class="nav-label">Follow-Up</span>
+      </button>
+
+      <button type="button" data-tab="referrals" class="nav-btn">
+        <span class="nav-icon-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span id="badge-referrals" class="nav-badge">0</span>
+        </span>
+        <span class="nav-label">Referrals</span>
+      </button>
+
+      <button type="button" data-tab="all" class="nav-btn">
+        <span class="nav-icon-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span id="badge-all" class="nav-badge">0</span>
+        </span>
+        <span class="nav-label">All</span>
+      </button>
+    </nav>
+
+    <!-- Standard Mobile Snackbar Toast with 6-Second Undo & Slide-to-Dismiss -->
+    <div id="toast" class="toast-banner hidden" role="status" aria-live="polite">
+      <div class="toast-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+        <span id="toast-msg">Saved</span>
+      </div>
+      <button id="toast-undo-btn" type="button" class="toast-undo-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        <span>Undo</span>
+      </button>
+    </div>
+
+    <!-- 3-Region Pinned Add / Edit Job Sheet Modal -->
+    <div id="job-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title">New Job Lead</h2>
+          <button id="btn-close-job-modal" type="button" class="icon-btn" aria-label="Close modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <form id="job-form" class="modal-form">
+          <div class="modal-body">
+            <input type="hidden" id="field-id" />
+
+            <div>
+              <label class="field-label">Section</label>
+              <div class="grid-3">
+                <button type="button" data-val="apply" class="stage-pill choice-pill">Apply Today</button>
+                <button type="button" data-val="followup" class="stage-pill choice-pill">Follow-Up</button>
+                <button type="button" data-val="referrals" class="stage-pill choice-pill">Referrals</button>
+              </div>
+              <input type="hidden" id="field-stage" value="apply" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Role / Title *</label>
+                <input type="text" id="field-title" required placeholder="e.g. Frontend Software Engineer" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label">Company / Organization</label>
+                <input type="text" id="field-company" placeholder="e.g. Careem, Emirates Group" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Status</label>
+              <div class="pill-wrap" id="status-pills"></div>
+              <input type="hidden" id="field-status" value="To Apply" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Contact Person</label>
+                <input type="text" id="field-contact" placeholder="e.g. Tariq Al Mansoori, HR" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label">UAE Phone / WhatsApp</label>
+                <input type="tel" id="field-phone" placeholder="+971 50 123 4567" class="field-input" />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Location</label>
+                <input type="text" id="field-location" placeholder="e.g. Dubai Internet City, DIFC" class="field-input" />
+              </div>
+              <div>
+                <label class="field-label">Salary / Package (AED)</label>
+                <input type="text" id="field-salary" placeholder="e.g. AED 14,000 - 17,000/mo" class="field-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Job Link</label>
+              <input type="url" id="field-link" placeholder="https://careers.company.ae/role" class="field-input" />
+            </div>
+
+            <div>
+              <label class="field-label">Notes</label>
+              <textarea id="field-notes" rows="2" placeholder="e.g. Attach portfolio before 5 PM, follow up Thursday..." class="field-input"></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-cancel-job-modal" type="button" class="btn-secondary">Cancel</button>
+            <button type="submit" id="modal-submit-btn" class="btn-primary">Save Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Ledger Backup & Data Modal -->
+    <div id="settings-modal" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 class="modal-title">Ledger Backup & Data</h2>
+          <button id="btn-close-settings" type="button" class="icon-btn" aria-label="Close backup modal">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p style="margin:0; color:var(--text-secondary); line-height:1.5;">
+            Your ledger is stored offline on this device. Export a JSON or CSV copy anytime to keep a personal backup or move between phones.
+          </p>
+
+          <div class="grid-2">
+            <button id="btn-export-json" type="button" class="backup-card" style="color:var(--accent-terracotta);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export JSON
+            </button>
+            <button id="btn-export-csv" type="button" class="backup-card" style="color:var(--accent-sage);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              Export CSV
+            </button>
+          </div>
+
+          <label class="backup-card" style="cursor:pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Import JSON Backup</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+
+          <button id="btn-load-samples" type="button" class="backup-card" style="width:100%; color:var(--text-ink);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            Load 10 Sample Dubai Jobs
+          </button>
+
+          <div style="padding-top:10px; border-top:1px solid var(--border-hairline); display:flex; flex-direction:column; gap:8px;">
+            <div id="reset-confirm-box" class="hidden" style="padding:12px; border-radius:12px; background:var(--accent-crimson-soft); border:1px solid var(--accent-crimson-border);">
+              <p style="margin:0 0 10px; font-weight:700; color:var(--accent-crimson);">Remove all entries and reset the ledger to empty?</p>
+              <div style="display:flex; gap:8px;">
+                <button id="btn-cancel-clear-all" type="button" class="btn-secondary" style="padding:8px;">Cancel</button>
+                <button id="btn-confirm-clear-all" type="button" class="btn-primary" style="padding:8px; background:var(--accent-crimson);">Yes, Clear All</button>
+              </div>
+            </div>
+            <button type="button" id="btn-show-clear-all" style="width:100%; padding:10px; border:none; background:transparent; color:var(--accent-crimson); font-weight:700; cursor:pointer;">
+              Clear All Entries
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-backdrop hidden" style="align-items:center; padding:16px;">
+      <div class="modal-sheet" style="max-width:360px; border-radius:18px; padding:18px; gap:14px;">
+        <div>
+          <h3 class="modal-title" style="font-size:17px;">Remove this entry?</h3>
+          <p id="delete-job-name" style="margin:4px 0 0; font-size:12.5px; color:var(--text-secondary);">This entry will be removed from your ledger.</p>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-delete" type="button" class="btn-secondary" style="padding:10px;">Keep</button>
+          <button id="btn-confirm-delete" type="button" class="btn-primary" style="padding:10px; background:var(--accent-crimson);">Remove</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 0. GLOBAL ERROR RESILIENCE & BULLETPROOF DOM / STORAGE HELPERS
+     * =========================================================================
+     */
+    window.onerror = function (message, source, lineno) {
+      console.error('JobHunt recovered from runtime error:', message, 'at line', lineno);
+      return true;
+    };
+
+    const memoryStorageFallback = {};
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
+          ? memoryStorageFallback[key]
+          : null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        memoryStorageFallback[key] = String(value);
+      }
+    }
+
+    function byId(id) {
+      try {
+        return id ? document.getElementById(id) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function on(target, eventName, handler, options) {
+      try {
+        const el = typeof target === 'string' ? byId(target) : target;
+        if (el && typeof el.addEventListener === 'function' && typeof handler === 'function') {
+          el.addEventListener(eventName, handler, options);
+        }
+      } catch (e) {
+        console.warn('Safe event binding skipped:', e);
+      }
+    }
+
+    function setText(id, text) {
+      try {
+        const el = typeof id === 'string' ? byId(id) : id;
+        if (el) el.textContent = text == null ? '' : String(text);
+      } catch (e) {
+        console.warn('Safe setText skipped:', e);
+      }
+    }
+
+    function setDisplay(id, displayVal) {
+      try {
+        const el = typeof id === 'string' ? byId(id) : id;
+        if (el && el.style) el.style.display = displayVal;
+      } catch (e) {
+        console.warn('Safe setDisplay skipped:', e);
+      }
+    }
+
+    function toggleHidden(id, shouldHide) {
+      try {
+        const el = typeof id === 'string' ? byId(id) : id;
+        if (!el || !el.classList) return;
+        if (shouldHide) {
+          el.classList.add('hidden');
+        } else {
+          el.classList.remove('hidden');
+        }
+      } catch (e) {
+        console.warn('Safe toggleHidden skipped:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 1. OFFLINE PWA MANIFEST & SERVICE WORKER BOOTSTRAP
+     * =========================================================================
+     */
+    let deferredInstallPrompt = null;
+
+    function initPWA() {
+      try {
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#C2410C"/><g transform="scale(8)"><circle cx="39" cy="13.5" r="5.2" fill="#FAF8F5"/><path d="M28.5 21.5 L40.5 21.5 L36.5 37 L24.5 35 Z" fill="#FAF8F5"/><path d="M34.2 21.5 L36.4 21.5 L33.2 32.5 L31.2 32.5 Z" fill="#1C1917"/><path d="M28 24 L19.5 29.5 L16 25" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M38.5 24 L45.5 30.5 L49 34" stroke="#FAF8F5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M34.5 36 L43.5 44 L48 54.5" stroke="#FAF8F5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M26.5 35 L20.5 45.5 L13.5 48.5" stroke="#FAF8F5" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="44" y="34" width="14" height="10.5" rx="2.2" fill="#1C1917" stroke="#FAF8F5" stroke-width="1.6"/><path d="M48.2 34 V31.5 C48.2 30.7 48.9 30 49.7 30 H52.3 C53.1 30 53.8 30.7 53.8 31.5 V34" stroke="#FAF8F5" stroke-width="1.6" fill="none"/></g></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+        const manifest = {
+          name: 'JobHunt',
+          short_name: 'JobHunt',
+          description: 'Offline-first job application ledger.',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#FAF8F5',
+          theme_color: '#C2410C',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        if (document.head) document.head.appendChild(manifestLink);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE_NAME = 'jobhunt-offline-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                caches.match(e.request).then((cached) => {
+                  const networkFetch = fetch(e.request).then((res) => {
+                    if (res && res.status === 200) {
+                      const clone = res.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+                    }
+                    return res;
+                  }).catch(() => cached);
+                  return cached || networkFetch;
+                })
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (err) {
+        console.warn('PWA setup skipped in sandboxed view:', err);
+      }
+    }
+
+    on(window, 'beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      toggleHidden('btn-install-pwa', false);
+    });
+
+    function triggerInstallPWA() {
+      try {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(() => {
+          deferredInstallPrompt = null;
+          toggleHidden('btn-install-pwa', true);
+        });
+      } catch (e) {
+        console.warn('Install prompt error:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE, STAGE/STATUS CONSTANTS & 10 DUBAI SAMPLE LEADS
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'jobhunt_v1';
+    const LEGACY_STORAGE_KEY = 'jobtrack_dubai_v4_clean';
+    const SEED_FLAG_KEY = 'jobhunt_seeded_v1';
+    const THEME_KEY = 'jobhunt_theme_v1';
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const STAGE_OPTIONS = [
+      { value: 'apply', label: 'Apply Today' },
+      { value: 'followup', label: 'Follow-Up' },
+      { value: 'referrals', label: 'Referrals' }
+    ];
+
+    const STATUS_OPTIONS = [
+      'To Apply',
+      'Applied',
+      'Interviewing',
+      'Offer',
+      'On Hold',
+      'Rejected'
+    ];
+
+    const state = {
+      jobs: [],
+      activeTab: 'apply',
+      statusFilter: 'All',
+      searchQuery: '',
+      staleOnly: false,
+      deleteTargetId: null,
+      undoSnapshot: null,
+      toastTimer: null
+    };
+
+    function getSampleDubaiJobs() {
+      const now = Date.now();
+      return [
+        {
+          id: 'sample-dubai-1',
+          stage: 'apply',
+          title: 'Flutter Mobile App Developer',
+          company: 'Careem',
+          status: 'To Apply',
+          location: 'Dubai Internet City',
+          salary: 'AED 14,000 - 17,000/mo',
+          contactName: 'Tariq Al Mansoori',
+          phone: '+971 50 482 9104',
+          link: 'https://www.careem.com/careers',
+          notes: 'Attach GitHub portfolio & offline PWA/Capacitor samples before 5 PM.',
+          updatedAt: now - 2 * 60 * 60 * 1000
+        },
+        {
+          id: 'sample-dubai-2',
+          stage: 'apply',
+          title: 'IT Support & Systems Specialist',
+          company: 'Emirates Group (dnata)',
+          status: 'To Apply',
+          location: 'Al Garhoud, Dubai',
+          salary: 'AED 9,500 - 11,500/mo',
+          contactName: 'HR Recruitment Desk',
+          phone: '+971 50 218 3300',
+          link: 'https://www.emiratesgroupcareers.com',
+          notes: 'Aviation badge clearance required; upload updated UAE CV PDF.',
+          updatedAt: now - 5 * 60 * 60 * 1000
+        },
+        {
+          id: 'sample-dubai-3',
+          stage: 'apply',
+          title: 'Frontend Software Engineer (React / Web)',
+          company: 'Talabat',
+          status: 'To Apply',
+          location: 'City Walk, Dubai',
+          salary: 'AED 15,000 - 18,500/mo',
+          contactName: 'Nadia Haddad',
+          phone: '+971 58 519 4022',
+          link: 'https://careers.deliveryhero.com/talabat',
+          notes: 'Send direct portfolio link + availability for immediate Dubai joining.',
+          updatedAt: now - 18 * 60 * 60 * 1000
+        },
+        {
+          id: 'sample-dubai-4',
+          stage: 'followup',
+          title: 'Junior Full-Stack Developer',
+          company: 'Noon Digital',
+          status: 'Interviewing',
+          location: 'Emaar Square, Downtown Dubai',
+          salary: 'AED 12,000 - 14,000/mo',
+          contactName: 'Omar Farooq',
+          phone: '+971 52 740 1189',
+          link: 'https://careers.noon.com',
+          notes: 'Technical round confirmed for Sunday 11:00 AM via Google Meet.',
+          updatedAt: now - 1 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-5',
+          stage: 'followup',
+          title: 'Operations & Logistics Coordinator',
+          company: 'Majid Al Futtaim Retail',
+          status: 'Applied',
+          location: 'Deira City Centre, Dubai',
+          salary: 'AED 8,000 - 9,500/mo',
+          contactName: 'Priya Menon',
+          phone: '+971 50 631 8845',
+          link: 'https://careers.majidalfuttaim.com',
+          notes: 'Sent CV & cover note; overdue (>3d) — send polite WhatsApp check-in.',
+          updatedAt: now - 4 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-6',
+          stage: 'followup',
+          title: 'Customer Experience & CRM Executive',
+          company: 'Emaar Hospitality Group',
+          status: 'Interviewing',
+          location: 'Dubai Marina',
+          salary: 'AED 7,500 - 9,000/mo + housing',
+          contactName: 'Salma Kareem',
+          phone: '+971 55 902 4711',
+          link: 'https://careers.emaar.com',
+          notes: 'HR shortlisted profile; awaiting final panel slot.',
+          updatedAt: now - 5 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-7',
+          stage: 'followup',
+          title: 'Software QA & Automation Engineer',
+          company: 'RTA Dubai (Smart Services)',
+          status: 'On Hold',
+          location: 'Umm Ramool, Dubai',
+          salary: 'AED 13,500 - 16,000/mo',
+          contactName: 'Careers Portal',
+          phone: '',
+          link: 'https://dubaicareers.ae',
+          notes: 'Application status shows "Under Technical Review" on Dubai Careers.',
+          updatedAt: now - 2 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-8',
+          stage: 'referrals',
+          title: 'Mobile & Web Product Engineer',
+          company: 'DIFC FinTech Venture (PayFlow)',
+          status: 'Offer',
+          location: 'Gate Village, DIFC',
+          salary: 'AED 16,000 - 20,000/mo',
+          contactName: 'Zaid Al Hashimi (Senior Lead)',
+          phone: '+971 50 294 7730',
+          link: '',
+          notes: 'Zaid forwarded CV directly to CTO; verbal offer terms received — review by Thursday.',
+          updatedAt: now - 1 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-9',
+          stage: 'referrals',
+          title: 'IT Administrator & EdTech Support',
+          company: 'GEMS Education',
+          status: 'Applied',
+          location: 'Al Barsha, Dubai',
+          salary: 'AED 8,500 - 10,500/mo',
+          contactName: 'Muneer Sir',
+          phone: '+971 56 812 3490',
+          link: 'https://www.gemseducation.com/careers',
+          notes: 'Referred through Muneer Sir to school cluster IT head.',
+          updatedAt: now - 4 * DAY_MS
+        },
+        {
+          id: 'sample-dubai-10',
+          stage: 'followup',
+          title: 'Airport Passenger Services & Ops Agent',
+          company: 'Dubai Airports (DXB)',
+          status: 'Rejected',
+          location: 'DXB Terminal 3, Dubai',
+          salary: 'AED 7,000 - 8,500/mo',
+          contactName: 'Talent Acquisition',
+          phone: '',
+          link: 'https://www.dubaiairports.ae/corporate/careers',
+          notes: 'Batch intake closed for Q4; eligible to re-apply for Spring cohort.',
+          updatedAt: now - 6 * DAY_MS
+        }
+      ];
+    }
+
+    function normalizeStageKey(rawStage) {
+      const s = String(rawStage || '').trim().toLowerCase();
+      if (s === 'apply' || s === 'apply today') return 'apply';
+      if (s === 'followup' || s === 'follow-up' || s === 'follow-up & waiting') return 'followup';
+      if (s === 'referrals' || s === 'referrals & contacts') return 'referrals';
+      return 'apply';
+    }
+
+    function normalizeLegacyStatus(rawStatus) {
+      const st = String(rawStatus || '').trim();
+      if (STATUS_OPTIONS.includes(st)) return st;
+      const map = {
+        'CV Sent': 'Applied',
+        'CV Forwarded': 'Applied',
+        'Chatted': 'Interviewing',
+        'Interview Scheduled': 'Interviewing',
+        'Need Interview Date': 'Interviewing',
+        'Pending': 'On Hold',
+        'Completed': 'Offer'
+      };
+      return map[st] || 'To Apply';
+    }
+
+    function sanitizeJob(raw) {
+      const item = raw && typeof raw === 'object' ? raw : {};
+      const stage = normalizeStageKey(item.stage);
+      const status = normalizeLegacyStatus(item.status);
+      return {
+        id: String(item.id || ('job-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
+        stage,
+        title: String(item.title || 'Untitled Role').trim(),
+        company: String(item.company || '').trim(),
+        status,
+        location: String(item.location || '').trim(),
+        salary: String(item.salary || '').trim(),
+        contactName: String(item.contactName || '').trim(),
+        phone: String(item.phone || '').trim(),
+        link: String(item.link || '').trim(),
+        notes: String(item.notes || '').trim(),
+        updatedAt: typeof item.updatedAt === 'number' && !Number.isNaN(item.updatedAt) ? item.updatedAt : Date.now()
+      };
+    }
+
+    function loadJobs() {
+      try {
+        let raw = safeStorageGet(STORAGE_KEY);
+        if (!raw) {
+          const legacyRaw = safeStorageGet(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            raw = legacyRaw;
+            safeStorageSet(STORAGE_KEY, legacyRaw);
+          }
+        }
+        if (!raw) {
+          const alreadySeeded = safeStorageGet(SEED_FLAG_KEY);
+          if (!alreadySeeded) {
+            state.jobs = getSampleDubaiJobs();
+            safeStorageSet(SEED_FLAG_KEY, '1');
+            saveJobs();
+          } else {
+            state.jobs = [];
+          }
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          state.jobs = parsed.map(sanitizeJob);
+          safeStorageSet(SEED_FLAG_KEY, '1');
+        } else if (!safeStorageGet(SEED_FLAG_KEY)) {
+          state.jobs = getSampleDubaiJobs();
+          safeStorageSet(SEED_FLAG_KEY, '1');
+          saveJobs();
+        } else {
+          state.jobs = [];
+        }
+      } catch (e) {
+        console.warn('Resetting corrupted storage payload:', e);
+        state.jobs = [];
+      }
+    }
+
+    function saveJobs() {
+      try {
+        safeStorageSet(STORAGE_KEY, JSON.stringify(state.jobs));
+      } catch (e) {
+        console.error('Storage save error:', e);
+      }
+    }
+
+    function cloneJobs(list) {
+      return (Array.isArray(list) ? list : []).map(item => ({ ...item }));
+    }
+
+    /**
+     * =========================================================================
+     * 3. UAE PHONE NORMALIZATION, AGING & FORMATTING HELPERS
+     * =========================================================================
+     */
+    function analyzePhone(rawPhone) {
+      if (!rawPhone) return { digits: '', display: '', valid: false, incomplete: false };
+      let digits = String(rawPhone).replace(/[^\d]/g, '');
+      if (digits.startsWith('00971')) {
+        digits = digits.slice(2);
+      }
+      if (digits.startsWith('9710') && digits.length >= 12) {
+        digits = '971' + digits.slice(4);
+      } else if (digits.startsWith('05') && digits.length === 10) {
+        digits = '971' + digits.slice(1);
+      } else if (digits.startsWith('5') && digits.length === 9) {
+        digits = '971' + digits;
+      }
+
+      const isIncomplete = digits.length > 0 && digits.length < 10;
+      const isValid = digits.length >= 10;
+
+      let display = String(rawPhone).trim();
+      if (digits.startsWith('971') && digits.length === 12) {
+        display = `+971 ${digits.slice(3, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 12)}`;
+      } else if (digits) {
+        display = display.startsWith('+') ? display : '+' + digits;
+      }
+
+      return { digits, display, valid: isValid, incomplete: isIncomplete };
+    }
+
+    function isJobStale(job) {
+      if (!job) return false;
+      if (job.stage === 'apply') return false;
+      if (job.status === 'Rejected' || job.status === 'Offer') return false;
+      const ageMs = Date.now() - (job.updatedAt || Date.now());
+      return ageMs > 3 * DAY_MS;
+    }
+
+    function formatRelativeTime(timestamp) {
+      const diffMs = Math.max(0, Date.now() - (timestamp || Date.now()));
+      const mins = Math.floor(diffMs / (60 * 1000));
+      const hours = Math.floor(diffMs / (60 * 60 * 1000));
+      const days = Math.floor(diffMs / DAY_MS);
+      if (mins < 2) return 'Just now';
+      if (hours < 1) return `${mins}m ago`;
+      if (hours < 24) return `${hours}h ago`;
+      if (days === 1) return '1d ago';
+      return `${days}d ago`;
+    }
+
+    function getStatusSelectClass(status) {
+      switch (status) {
+        case 'To Apply':
+          return 'st-apply';
+        case 'Applied':
+          return 'st-applied';
+        case 'Interviewing':
+          return 'st-interview';
+        case 'Offer':
+          return 'st-offer';
+        case 'On Hold':
+          return 'st-hold';
+        case 'Rejected':
+          return 'st-rejected';
+        default:
+          return 'st-apply';
+      }
+    }
+
+    function escapeHTML(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * =========================================================================
+     * 4. ISOLATED RENDERING PIPELINE (STATS, NAV, FILTERS, CARDS & EMPTY STATES)
+     * =========================================================================
+     */
+    function renderAll() {
+      renderStats();
+      renderNavBadges();
+      renderStatusFilterBar();
+      renderJobList();
+    }
+
+    function renderStats() {
+      try {
+        const applyCount = state.jobs.filter(j => j.stage === 'apply' && j.status !== 'Offer').length;
+        const waitingCount = state.jobs.filter(j => j.stage === 'followup').length;
+        const referralCount = state.jobs.filter(j => j.stage === 'referrals').length;
+        const interviewCount = state.jobs.filter(j => j.status === 'Interviewing' || j.status === 'Offer').length;
+        const staleCount = state.jobs.filter(isJobStale).length;
+
+        setText('stale-count-badge', staleCount);
+
+        const staleBtn = byId('btn-stale-filter');
+        if (staleBtn) {
+          staleBtn.classList.toggle('active', Boolean(state.staleOnly));
+        }
+
+        const statsBar = byId('stats-bar');
+        if (!statsBar) return;
+        statsBar.innerHTML = `
+          <button type="button" data-stat-action="apply" class="stat-cell terracotta">
+            <span class="stat-label">To Apply</span>
+            <span class="stat-value">${applyCount}</span>
+          </button>
+          <button type="button" data-stat-action="followup" class="stat-cell ochre">
+            <span class="stat-label">Waiting</span>
+            <span class="stat-value">${waitingCount}</span>
+          </button>
+          <button type="button" data-stat-action="referrals" class="stat-cell">
+            <span class="stat-label">Referrals</span>
+            <span class="stat-value">${referralCount}</span>
+          </button>
+          <button type="button" data-stat-action="interviews" class="stat-cell sage">
+            <span class="stat-label">Active</span>
+            <span class="stat-value">${interviewCount}</span>
+          </button>
+        `;
+      } catch (e) {
+        console.error('renderStats error:', e);
+      }
+    }
+
+    function renderNavBadges() {
+      try {
+        setText('badge-apply', state.jobs.filter(j => j.stage === 'apply').length);
+        setText('badge-followup', state.jobs.filter(j => j.stage === 'followup').length);
+        setText('badge-referrals', state.jobs.filter(j => j.stage === 'referrals').length);
+        setText('badge-all', state.jobs.length);
+
+        const navBtns = document.querySelectorAll('.nav-btn');
+        if (navBtns) {
+          navBtns.forEach(btn => {
+            if (!btn || !btn.dataset) return;
+            btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+          });
+        }
+      } catch (e) {
+        console.error('renderNavBadges error:', e);
+      }
+    }
+
+    function renderStatusFilterBar() {
+      try {
+        const bar = byId('status-filter-bar');
+        if (!bar) return;
+        const chips = ['All', ...STATUS_OPTIONS];
+        bar.innerHTML = chips.map(st => {
+          const active = state.statusFilter === st;
+          return `
+            <button
+              type="button"
+              data-status-chip="${escapeHTML(st)}"
+              class="filter-chip ${active ? 'active' : ''}"
+            >${escapeHTML(st)}</button>
+          `;
+        }).join('');
+      } catch (e) {
+        console.error('renderStatusFilterBar error:', e);
+      }
+    }
+
+    function renderEmptyState(hasFilters) {
+      try {
+        const tabEmptyMeta = {
+          apply: {
+            title: 'Nothing queued to apply today',
+            body: 'Tap the + button below whenever you spot a new role to save and track.',
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`
+          },
+          followup: {
+            title: 'No pending follow-ups',
+            body: 'Applications you mark as applied or awaiting a reply will appear right here.',
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+          },
+          referrals: {
+            title: 'No referrals or contacts yet',
+            body: 'Log recruiters, hiring managers, and referral leads using the + button below.',
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+          },
+          all: {
+            title: 'Your JobHunt Ledger Is Empty',
+            body: 'Tap the + button below to log your first application, recruiter contact, or referral lead.',
+            icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`
+          }
+        };
+
+        const currentMeta = tabEmptyMeta[state.activeTab] || tabEmptyMeta.all;
+        const emptyHeading = hasFilters ? 'No matching leads' : currentMeta.title;
+        const emptyBody = hasFilters
+          ? 'Try clearing your search or status filters to see all entries in this section.'
+          : currentMeta.body;
+        const emptyIcon = hasFilters
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`
+          : currentMeta.icon;
+
+        return `
+          <div class="empty-state">
+            <div class="empty-state-icon">${emptyIcon}</div>
+            <h3 class="job-title" style="font-size:18px;">${escapeHTML(emptyHeading)}</h3>
+            <p style="margin:6px auto ${hasFilters ? '16px' : '0'}; max-width:290px; font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+              ${escapeHTML(emptyBody)}
+            </p>
+            ${hasFilters ? `
+              <button type="button" data-action="reset-filters" class="btn-secondary" style="display:inline-flex; align-items:center; justify-content:center; flex:none; padding:9px 18px;">
+                Reset Active Filters
+              </button>
+            ` : ''}
+          </div>
+        `;
+      } catch (e) {
+        console.error('renderEmptyState error:', e);
+        return '';
+      }
+    }
+
+    function renderJobList() {
+      try {
+        const container = byId('job-list-container');
+        if (!container) return;
+
+        const query = String(state.searchQuery || '').trim().toLowerCase();
+
+        const filtered = state.jobs.filter(job => {
+          if (!job) return false;
+          if (state.activeTab !== 'all' && job.stage !== state.activeTab) return false;
+          if (state.statusFilter !== 'All' && job.status !== state.statusFilter) return false;
+          if (state.staleOnly && !isJobStale(job)) return false;
+
+          if (query) {
+            const haystack = [
+              job.title,
+              job.company,
+              job.location,
+              job.salary,
+              job.contactName,
+              job.phone,
+              job.status,
+              job.notes
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          const hasFilters = Boolean(query) || state.statusFilter !== 'All' || state.staleOnly;
+          container.innerHTML = renderEmptyState(hasFilters);
+          return;
+        }
+
+        container.innerHTML = filtered.map(job => {
+          try {
+            const stale = isJobStale(job);
+            const phoneInfo = analyzePhone(job.phone);
+            const statusClass = getStatusSelectClass(job.status);
+
+            const waMessage = encodeURIComponent(
+              `Hello${job.contactName ? ' ' + job.contactName : ''}, I am following up regarding my application for the ${job.title} position${job.company ? ' at ' + job.company : ''}.`
+            );
+
+            const statusDropdownOptions = STATUS_OPTIONS.map(st =>
+              `<option value="${escapeHTML(st)}" ${job.status === st ? 'selected' : ''}>${escapeHTML(st)}</option>`
+            ).join('');
+
+            const stageDropdownOptions = STAGE_OPTIONS.map(sg =>
+              `<option value="${escapeHTML(sg.value)}" ${job.stage === sg.value ? 'selected' : ''}>${escapeHTML(sg.label)}</option>`
+            ).join('');
+
+            return `
+              <article class="job-card ${stale ? 'stale' : ''}" data-job-id="${escapeHTML(job.id)}">
+                <div class="card-top">
+                  <div style="min-width:0; flex:1;">
+                    <div class="card-meta-top">
+                      <select
+                        aria-label="Move section for ${escapeHTML(job.title)}"
+                        data-stage-select="${escapeHTML(job.id)}"
+                        class="stage-select"
+                      >
+                        ${stageDropdownOptions}
+                      </select>
+                      <span class="time-stamp">${escapeHTML(formatRelativeTime(job.updatedAt))}</span>
+                      ${stale ? `
+                        <button type="button" data-action="nudge" data-id="${escapeHTML(job.id)}" class="overdue-pill" title="Tap to log follow-up and reset timer">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                          &gt;3d · Log Nudge
+                        </button>
+                      ` : ''}
+                    </div>
+                    <h3 class="job-title">${escapeHTML(job.title)}</h3>
+                    ${job.company ? `<p class="job-company">${escapeHTML(job.company)}</p>` : ''}
+                  </div>
+
+                  <select
+                    aria-label="Update status for ${escapeHTML(job.title)}"
+                    data-status-select="${escapeHTML(job.id)}"
+                    class="status-select ${statusClass}"
+                  >
+                    ${statusDropdownOptions}
+                  </select>
+                </div>
+
+                <div class="meta-chips">
+                  ${job.salary ? `
+                    <span class="meta-pill salary">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+                      ${escapeHTML(job.salary)}
+                    </span>
+                  ` : ''}
+
+                  ${job.location ? `
+                    <span class="meta-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                      ${escapeHTML(job.location)}
+                    </span>
+                  ` : ''}
+
+                  ${job.contactName ? `
+                    <span class="meta-pill contact">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      ${escapeHTML(job.contactName)}
+                    </span>
+                  ` : ''}
+
+                  ${phoneInfo.incomplete ? `
+                    <span class="meta-pill warn">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      Incomplete: ${escapeHTML(phoneInfo.display)}
+                    </span>
+                  ` : ''}
+                </div>
+
+                ${job.notes ? `
+                  <div class="note-box">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span>${escapeHTML(job.notes)}</span>
+                  </div>
+                ` : ''}
+
+                <div class="card-footer">
+                  <div class="action-left">
+                    ${phoneInfo.valid ? `
+                      <a
+                        href="https://wa.me/${phoneInfo.digits}?text=${waMessage}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-touch-id="${escapeHTML(job.id)}"
+                        class="btn-whatsapp"
+                        title="WhatsApp ${escapeHTML(phoneInfo.display)}"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        WhatsApp
+                      </a>
+                      <a
+                        href="tel:+${phoneInfo.digits}"
+                        data-touch-id="${escapeHTML(job.id)}"
+                        class="btn-call"
+                        title="Call ${escapeHTML(phoneInfo.display)}"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Call
+                      </a>
+                    ` : ''}
+
+                    ${job.link ? `
+                      <a
+                        href="${escapeHTML(job.link)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-link"
+                        title="Open job posting"
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        Link
+                      </a>
+                    ` : ''}
+
+                    ${job.stage === 'apply' ? `
+                      <button type="button" data-action="mark-applied" data-id="${escapeHTML(job.id)}" class="btn-advance">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Mark Applied
+                      </button>
+                    ` : ''}
+                  </div>
+
+                  <div class="action-right">
+                    <button type="button" data-action="edit" data-id="${escapeHTML(job.id)}" class="mini-icon-btn" aria-label="Edit entry">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                    </button>
+                    <button type="button" data-action="delete" data-id="${escapeHTML(job.id)}" class="mini-icon-btn danger" aria-label="Delete entry">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          } catch (cardErr) {
+            console.warn('Skipped malformed job card:', cardErr);
+            return '';
+          }
+        }).join('');
+      } catch (e) {
+        console.error('renderJobList error:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. FILTERING, AUTOMATIC STAGE-STATUS SYNC & UNDO ACTIONS
+     * =========================================================================
+     */
+    function setActiveTab(tab) {
+      state.activeTab = tab;
+      state.staleOnly = false;
+      renderAll();
+    }
+
+    function setStatusFilter(status) {
+      state.statusFilter = status;
+      renderAll();
+    }
+
+    function filterByActiveLeads() {
+      state.activeTab = 'all';
+      state.statusFilter = 'Interviewing';
+      state.staleOnly = false;
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val || '';
+      toggleHidden('clear-search-btn', !state.searchQuery);
+      renderJobList();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      const input = byId('search-input');
+      if (input) input.value = '';
+      toggleHidden('clear-search-btn', true);
+      renderJobList();
+    }
+
+    function toggleStaleFilter() {
+      state.staleOnly = !state.staleOnly;
+      if (state.staleOnly) state.activeTab = 'all';
+      renderAll();
+    }
+
+    function resetFilters() {
+      state.searchQuery = '';
+      state.statusFilter = 'All';
+      state.staleOnly = false;
+      const input = byId('search-input');
+      if (input) input.value = '';
+      toggleHidden('clear-search-btn', true);
+      renderAll();
+    }
+
+    function quickUpdateStage(id, newStage) {
+      try {
+        const idx = state.jobs.findIndex(j => j.id === id);
+        if (idx === -1) return;
+
+        const previousJobs = cloneJobs(state.jobs);
+        const job = state.jobs[idx];
+        job.stage = newStage;
+        job.updatedAt = Date.now();
+
+        let syncNote = '';
+        if (newStage === 'followup' && job.status === 'To Apply') {
+          job.status = 'Applied';
+          syncNote = ' · Status → Applied';
+        } else if (newStage === 'apply' && job.status === 'Applied') {
+          job.status = 'To Apply';
+          syncNote = ' · Status → To Apply';
+        }
+
+        const labelObj = STAGE_OPTIONS.find(s => s.value === newStage);
+        saveJobs();
+        renderAll();
+        showToast(`Moved to ${labelObj ? labelObj.label : newStage}${syncNote}`, previousJobs);
+      } catch (e) {
+        console.error('quickUpdateStage error:', e);
+      }
+    }
+
+    function quickUpdateStatus(id, newStatus) {
+      try {
+        const idx = state.jobs.findIndex(j => j.id === id);
+        if (idx === -1) return;
+
+        const previousJobs = cloneJobs(state.jobs);
+        const job = state.jobs[idx];
+        const prevStage = job.stage;
+
+        job.status = newStatus;
+        job.updatedAt = Date.now();
+
+        let autoMovedNote = '';
+        if (job.stage === 'apply' && newStatus !== 'To Apply') {
+          job.stage = 'followup';
+          autoMovedNote = ' · Moved to Follow-Up';
+        } else if (prevStage !== 'apply' && newStatus === 'To Apply') {
+          job.stage = 'apply';
+          autoMovedNote = ' · Moved to Apply Today';
+        }
+
+        saveJobs();
+        renderAll();
+        showToast(`Status → ${newStatus}${autoMovedNote}`, previousJobs);
+      } catch (e) {
+        console.error('quickUpdateStatus error:', e);
+      }
+    }
+
+    function markAsApplied(id) {
+      try {
+        const idx = state.jobs.findIndex(j => j.id === id);
+        if (idx === -1) return;
+
+        const previousJobs = cloneJobs(state.jobs);
+        const job = state.jobs[idx];
+
+        job.stage = 'followup';
+        if (job.status === 'To Apply') {
+          job.status = 'Applied';
+        }
+        job.updatedAt = Date.now();
+
+        saveJobs();
+        renderAll();
+        showToast(`Applied · Moved "${job.title}" to Follow-Up`, previousJobs);
+      } catch (e) {
+        console.error('markAsApplied error:', e);
+      }
+    }
+
+    function nudgeJob(id) {
+      try {
+        const idx = state.jobs.findIndex(j => j.id === id);
+        if (idx === -1) return;
+
+        const previousJobs = cloneJobs(state.jobs);
+        state.jobs[idx].updatedAt = Date.now();
+
+        saveJobs();
+        renderAll();
+        showToast('Follow-up nudge logged · Timer reset', previousJobs);
+      } catch (e) {
+        console.error('nudgeJob error:', e);
+      }
+    }
+
+    function recordContactTouch(id) {
+      try {
+        const idx = state.jobs.findIndex(j => j.id === id);
+        if (idx === -1) return;
+        state.jobs[idx].updatedAt = Date.now();
+        saveJobs();
+        setTimeout(renderAll, 350);
+      } catch (e) {
+        console.warn('recordContactTouch error:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. 3-REGION ADD / EDIT MODAL, DELETE CONFIRMATION & BACKUP EXPORT/IMPORT
+     * =========================================================================
+     */
+    function buildFormPills() {
+      try {
+        const statusWrap = byId('status-pills');
+        if (statusWrap) {
+          statusWrap.innerHTML = STATUS_OPTIONS.map(st =>
+            `<button type="button" data-val="${escapeHTML(st)}" class="status-pill choice-pill">${escapeHTML(st)}</button>`
+          ).join('');
+          statusWrap.querySelectorAll('.status-pill').forEach(btn => {
+            on(btn, 'click', () => selectFormPill('status', btn.dataset.val));
+          });
+        }
+
+        document.querySelectorAll('.stage-pill').forEach(btn => {
+          on(btn, 'click', () => selectFormPill('stage', btn.dataset.val));
+        });
+      } catch (e) {
+        console.error('buildFormPills error:', e);
+      }
+    }
+
+    function selectFormPill(type, value) {
+      try {
+        const field = byId(`field-${type}`);
+        if (field) field.value = value;
+        document.querySelectorAll(`.${type}-pill`).forEach(btn => {
+          if (!btn || !btn.dataset) return;
+          btn.classList.toggle('selected', btn.dataset.val === value);
+        });
+      } catch (e) {
+        console.warn('selectFormPill error:', e);
+      }
+    }
+
+    function openJobModal(editId = null) {
+      try {
+        const modal = byId('job-modal');
+        if (!modal) return;
+        const form = byId('job-form');
+        if (form && typeof form.reset === 'function') form.reset();
+
+        if (editId) {
+          const job = state.jobs.find(j => j.id === editId);
+          if (!job) return;
+          setText('modal-title', 'Edit Job Lead');
+          setText('modal-submit-btn', 'Save Lead');
+
+          const fId = byId('field-id');
+          const fTitle = byId('field-title');
+          const fCompany = byId('field-company');
+          const fLoc = byId('field-location');
+          const fSalary = byId('field-salary');
+          const fContact = byId('field-contact');
+          const fPhone = byId('field-phone');
+          const fLink = byId('field-link');
+          const fNotes = byId('field-notes');
+
+          if (fId) fId.value = job.id;
+          if (fTitle) fTitle.value = job.title;
+          if (fCompany) fCompany.value = job.company;
+          if (fLoc) fLoc.value = job.location;
+          if (fSalary) fSalary.value = job.salary || '';
+          if (fContact) fContact.value = job.contactName;
+          if (fPhone) fPhone.value = job.phone;
+          if (fLink) fLink.value = job.link || '';
+          if (fNotes) fNotes.value = job.notes;
+
+          selectFormPill('stage', job.stage);
+          selectFormPill('status', job.status);
+        } else {
+          setText('modal-title', 'New Job Lead');
+          setText('modal-submit-btn', 'Save Lead');
+
+          const fId = byId('field-id');
+          if (fId) fId.value = '';
+
+          const defaultStage = state.activeTab !== 'all' ? state.activeTab : 'apply';
+          selectFormPill('stage', defaultStage);
+          selectFormPill('status', defaultStage === 'followup' ? 'Applied' : 'To Apply');
+        }
+
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          const titleInput = byId('field-title');
+          if (titleInput && typeof titleInput.focus === 'function') titleInput.focus();
+        }, 60);
+      } catch (e) {
+        console.error('openJobModal error:', e);
+      }
+    }
+
+    function closeJobModal() {
+      toggleHidden('job-modal', true);
+    }
+
+    function saveJobForm(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      try {
+        const fId = byId('field-id');
+        const fStage = byId('field-stage');
+        const fTitle = byId('field-title');
+        const fCompany = byId('field-company');
+        const fStatus = byId('field-status');
+        const fLoc = byId('field-location');
+        const fSalary = byId('field-salary');
+        const fContact = byId('field-contact');
+        const fPhone = byId('field-phone');
+        const fLink = byId('field-link');
+        const fNotes = byId('field-notes');
+
+        const id = fId ? fId.value : '';
+        let stage = fStage ? fStage.value : 'apply';
+        const title = fTitle ? fTitle.value.trim() : '';
+        if (!title) return;
+
+        const company = fCompany ? fCompany.value.trim() : '';
+        let status = fStatus ? fStatus.value : 'To Apply';
+        const location = fLoc ? fLoc.value.trim() : '';
+        const salary = fSalary ? fSalary.value.trim() : '';
+        const contactName = fContact ? fContact.value.trim() : '';
+        const phone = fPhone ? fPhone.value.trim() : '';
+        const link = fLink ? fLink.value.trim() : '';
+        const notes = fNotes ? fNotes.value.trim() : '';
+
+        if (stage === 'apply' && status !== 'To Apply') {
+          stage = 'followup';
+        } else if (stage === 'followup' && status === 'To Apply') {
+          status = 'Applied';
+        }
+
+        const previousJobs = cloneJobs(state.jobs);
+
+        if (id) {
+          const idx = state.jobs.findIndex(j => j.id === id);
+          if (idx !== -1) {
+            state.jobs[idx] = {
+              ...state.jobs[idx],
+              stage,
+              title,
+              company,
+              status,
+              location,
+              salary,
+              contactName,
+              phone,
+              link,
+              notes,
+              updatedAt: Date.now()
+            };
+          }
+          showToast('Lead updated', previousJobs);
+        } else {
+          state.jobs.unshift({
+            id: 'job-' + Date.now(),
+            stage,
+            title,
+            company,
+            status,
+            location,
+            salary,
+            contactName,
+            phone,
+            link,
+            notes,
+            updatedAt: Date.now()
+          });
+          showToast('New job lead saved', previousJobs);
+        }
+
+        saveJobs();
+        closeJobModal();
+        renderAll();
+      } catch (err) {
+        console.error('saveJobForm error:', err);
+      }
+    }
+
+    function promptDeleteJob(id) {
+      try {
+        const job = state.jobs.find(j => j.id === id);
+        if (!job) return;
+        state.deleteTargetId = id;
+        setText(
+          'delete-job-name',
+          `Remove "${job.title}"${job.company ? ' at ' + job.company : ''} from your ledger?`
+        );
+        toggleHidden('delete-modal', false);
+      } catch (e) {
+        console.error('promptDeleteJob error:', e);
+      }
+    }
+
+    function closeDeleteModal() {
+      state.deleteTargetId = null;
+      toggleHidden('delete-modal', true);
+    }
+
+    function confirmDeleteJob() {
+      try {
+        if (!state.deleteTargetId) return;
+        const previousJobs = cloneJobs(state.jobs);
+        state.jobs = state.jobs.filter(j => j.id !== state.deleteTargetId);
+        saveJobs();
+        closeDeleteModal();
+        renderAll();
+        showToast('Entry removed', previousJobs);
+      } catch (e) {
+        console.error('confirmDeleteJob error:', e);
+      }
+    }
+
+    function openSettingsModal() {
+      toggleResetConfirm(false);
+      toggleHidden('settings-modal', false);
+    }
+
+    function closeSettingsModal() {
+      toggleResetConfirm(false);
+      toggleHidden('settings-modal', true);
+    }
+
+    function toggleResetConfirm(show) {
+      toggleHidden('reset-confirm-box', !show);
+      toggleHidden('btn-show-clear-all', show);
+    }
+
+    function confirmClearAllEntries() {
+      try {
+        const previousJobs = cloneJobs(state.jobs);
+        state.jobs = [];
+        safeStorageSet(SEED_FLAG_KEY, '1');
+        saveJobs();
+        closeSettingsModal();
+        renderAll();
+        showToast('All entries cleared', previousJobs);
+      } catch (e) {
+        console.error('confirmClearAllEntries error:', e);
+      }
+    }
+
+    function loadSampleJobsIntoLedger() {
+      try {
+        const previousJobs = cloneJobs(state.jobs);
+        state.jobs = getSampleDubaiJobs();
+        safeStorageSet(SEED_FLAG_KEY, '1');
+        saveJobs();
+        closeSettingsModal();
+        renderAll();
+        showToast('Loaded 10 sample Dubai jobs', previousJobs);
+      } catch (e) {
+        console.error('loadSampleJobsIntoLedger error:', e);
+      }
+    }
+
+    function exportJSON() {
+      try {
+        const blob = new Blob([JSON.stringify(state.jobs, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jobhunt-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON backup exported');
+      } catch (e) {
+        console.error('exportJSON error:', e);
+      }
+    }
+
+    function exportCSV() {
+      try {
+        const headers = ['Section', 'Role', 'Company', 'Status', 'Location', 'Salary', 'Contact', 'Phone', 'Link', 'Notes', 'LastUpdated'];
+        const rows = state.jobs.map(j => [
+          j.stage,
+          j.title,
+          j.company,
+          j.status,
+          j.location,
+          j.salary,
+          j.contactName,
+          j.phone,
+          j.link,
+          j.notes,
+          new Date(j.updatedAt).toISOString()
+        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
+
+        const csvContent = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jobhunt-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('CSV spreadsheet exported');
+      } catch (e) {
+        console.error('exportCSV error:', e);
+      }
+    }
+
+    function importJSON(event) {
+      try {
+        const file = event && event.target && event.target.files ? event.target.files[0] : null;
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const imported = JSON.parse(e.target.result);
+            if (!Array.isArray(imported)) throw new Error('Invalid format');
+            const previousJobs = cloneJobs(state.jobs);
+            state.jobs = imported.map(sanitizeJob);
+            safeStorageSet(SEED_FLAG_KEY, '1');
+            saveJobs();
+            closeSettingsModal();
+            renderAll();
+            showToast(`Imported ${state.jobs.length} entries`, previousJobs);
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+      } catch (e) {
+        console.error('importJSON error:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. SLIDE-TO-DISMISS SNACKBAR TOAST WITH 6-SECOND UNDO & THEME TOGGLE
+     * =========================================================================
+     */
+    const toastSwipeState = {
+      active: false,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      dx: 0,
+      dy: 0,
+      startTime: 0
+    };
+
+    function resetToastTransform(toastEl) {
+      if (!toastEl) return;
+      toastEl.classList.remove('dragging');
+      toastEl.style.transform = 'translate3d(-50%, 0, 0)';
+      toastEl.style.opacity = '1';
+    }
+
+    function hideToastAnimated(direction = 'down') {
+      const toast = byId('toast');
+      if (!toast) return;
+      clearTimeout(state.toastTimer);
+      toast.classList.remove('dragging');
+
+      if (direction === 'left') {
+        toast.style.transform = 'translate3d(calc(-50% - 115%), 0, 0)';
+      } else if (direction === 'right') {
+        toast.style.transform = 'translate3d(calc(-50% + 115%), 0, 0)';
+      } else {
+        toast.style.transform = 'translate3d(-50%, 72px, 0)';
+      }
+      toast.style.opacity = '0';
+
+      setTimeout(() => {
+        if (!toast.classList.contains('dragging')) {
+          toast.classList.add('hidden');
+          resetToastTransform(toast);
+          state.undoSnapshot = null;
+        }
+      }, 220);
+    }
+
+    function scheduleToastAutoHide() {
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        hideToastAnimated('down');
+      }, 6000);
+    }
+
+    function initToastSwipe() {
+      const toast = byId('toast');
+      if (!toast) return;
+
+      on(toast, 'pointerdown', (e) => {
+        if (e.target && typeof e.target.closest === 'function' && e.target.closest('#toast-undo-btn')) return;
+
+        toastSwipeState.active = true;
+        toastSwipeState.pointerId = e.pointerId;
+        toastSwipeState.startX = e.clientX;
+        toastSwipeState.startY = e.clientY;
+        toastSwipeState.dx = 0;
+        toastSwipeState.dy = 0;
+        toastSwipeState.startTime = Date.now();
+
+        clearTimeout(state.toastTimer);
+        toast.classList.add('dragging');
+        if (typeof toast.setPointerCapture === 'function') {
+          try { toast.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+
+      on(toast, 'pointermove', (e) => {
+        if (!toastSwipeState.active || e.pointerId !== toastSwipeState.pointerId) return;
+
+        const rawDx = e.clientX - toastSwipeState.startX;
+        const rawDy = e.clientY - toastSwipeState.startY;
+        toastSwipeState.dx = rawDx;
+        toastSwipeState.dy = rawDy > 0 ? rawDy : rawDy * 0.2;
+
+        const horizontalRatio = Math.min(1, Math.abs(toastSwipeState.dx) / 180);
+        const verticalRatio = Math.min(1, Math.max(0, toastSwipeState.dy) / 80);
+        const fade = Math.max(0.2, 1 - Math.max(horizontalRatio, verticalRatio) * 0.75);
+
+        toast.style.transform = `translate3d(calc(-50% + ${toastSwipeState.dx}px), ${toastSwipeState.dy}px, 0)`;
+        toast.style.opacity = String(fade);
+      });
+
+      const finishToastDrag = (e) => {
+        if (!toastSwipeState.active || e.pointerId !== toastSwipeState.pointerId) return;
+        toastSwipeState.active = false;
+        toast.classList.remove('dragging');
+
+        const elapsed = Math.max(1, Date.now() - toastSwipeState.startTime);
+        const vx = Math.abs(toastSwipeState.dx) / elapsed;
+
+        if (toastSwipeState.dx < -70 || (toastSwipeState.dx < -35 && vx > 0.45)) {
+          hideToastAnimated('left');
+        } else if (toastSwipeState.dx > 70 || (toastSwipeState.dx > 35 && vx > 0.45)) {
+          hideToastAnimated('right');
+        } else if (toastSwipeState.dy > 36) {
+          hideToastAnimated('down');
+        } else {
+          resetToastTransform(toast);
+          scheduleToastAutoHide();
+        }
+      };
+
+      on(toast, 'pointerup', finishToastDrag);
+      on(toast, 'pointercancel', finishToastDrag);
+    }
+
+    function showToast(message, previousJobsSnapshot = null) {
+      try {
+        const toast = byId('toast');
+        if (!toast) return;
+
+        setText('toast-msg', message);
+
+        if (Array.isArray(previousJobsSnapshot)) {
+          state.undoSnapshot = previousJobsSnapshot;
+          setDisplay('toast-undo-btn', 'inline-flex');
+        } else {
+          state.undoSnapshot = null;
+          setDisplay('toast-undo-btn', 'none');
+        }
+
+        toastSwipeState.active = false;
+        resetToastTransform(toast);
+        toast.classList.remove('hidden');
+        scheduleToastAutoHide();
+      } catch (e) {
+        console.warn('showToast error:', e);
+      }
+    }
+
+    function undoLastAction() {
+      try {
+        if (!Array.isArray(state.undoSnapshot)) return;
+        state.jobs = cloneJobs(state.undoSnapshot);
+        state.undoSnapshot = null;
+        saveJobs();
+        renderAll();
+
+        setDisplay('toast-undo-btn', 'none');
+        setText('toast-msg', 'Action undone');
+        const toast = byId('toast');
+        if (toast) resetToastTransform(toast);
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          hideToastAnimated('down');
+        }, 2200);
+      } catch (e) {
+        console.error('undoLastAction error:', e);
+      }
+    }
+
+    function initTheme() {
+      try {
+        const saved = safeStorageGet(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = saved ? saved === 'dark' : prefersDark;
+        applyTheme(isDark);
+      } catch (e) {
+        applyTheme(false);
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      safeStorageSet(THEME_KEY, isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      try {
+        document.documentElement.classList.toggle('dark', isDark);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#171412' : '#FAF8F5');
+
+        const btn = byId('theme-btn');
+        if (btn) {
+          btn.innerHTML = isDark
+            ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+            : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+        }
+      } catch (e) {
+        console.warn('applyTheme error:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. SAFE EVENT DELEGATION & BOOTSTRAP
+     * =========================================================================
+     */
+    function bindStaticUI() {
+      on('btn-install-pwa', 'click', triggerInstallPWA);
+      on('theme-btn', 'click', toggleTheme);
+      on('btn-open-settings', 'click', openSettingsModal);
+
+      on('search-input', 'input', (e) => handleSearch(e && e.target ? e.target.value : ''));
+      on('clear-search-btn', 'click', clearSearch);
+      on('btn-stale-filter', 'click', toggleStaleFilter);
+
+      on('fab-add-btn', 'click', () => openJobModal());
+
+      // Delegated Stats Strip clicks
+      on('stats-bar', 'click', (e) => {
+        const cell = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-stat-action]') : null;
+        if (!cell) return;
+        const act = cell.dataset.statAction;
+        if (act === 'interviews') {
+          filterByActiveLeads();
+        } else if (act) {
+          setActiveTab(act);
+        }
+      });
+
+      // Delegated Status Filter Chip clicks
+      on('status-filter-bar', 'click', (e) => {
+        const chip = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-status-chip]') : null;
+        if (!chip) return;
+        setStatusFilter(chip.dataset.statusChip);
+      });
+
+      // Delegated Job Ledger Card & Empty State interactions
+      on('job-list-container', 'click', (e) => {
+        const target = e.target && typeof e.target.closest === 'function' ? e.target : null;
+        if (!target) return;
+
+        const touchLink = target.closest('[data-touch-id]');
+        if (touchLink) {
+          recordContactTouch(touchLink.dataset.touchId);
+          return;
+        }
+
+        const actionBtn = target.closest('[data-action]');
+        if (!actionBtn) return;
+
+        const action = actionBtn.dataset.action;
+        const id = actionBtn.dataset.id;
+
+        if (action === 'reset-filters') {
+          resetFilters();
+        } else if (action === 'nudge' && id) {
+          nudgeJob(id);
+        } else if (action === 'mark-applied' && id) {
+          markAsApplied(id);
+        } else if (action === 'edit' && id) {
+          openJobModal(id);
+        } else if (action === 'delete' && id) {
+          promptDeleteJob(id);
+        }
+      });
+
+      on('job-list-container', 'change', (e) => {
+        const target = e.target;
+        if (!target || !target.dataset) return;
+        if (target.dataset.statusSelect) {
+          quickUpdateStatus(target.dataset.statusSelect, target.value);
+        } else if (target.dataset.stageSelect) {
+          quickUpdateStage(target.dataset.stageSelect, target.value);
+        }
+      });
+
+      // Floating Pill Navigation Tabs
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        on(btn, 'click', () => {
+          if (btn.dataset && btn.dataset.tab) setActiveTab(btn.dataset.tab);
+        });
+      });
+
+      // Toast Undo
+      on('toast-undo-btn', 'click', undoLastAction);
+
+      // Add / Edit Modal
+      on('btn-close-job-modal', 'click', closeJobModal);
+      on('btn-cancel-job-modal', 'click', closeJobModal);
+      on('job-form', 'submit', saveJobForm);
+
+      // Backup & Data Modal
+      on('btn-close-settings', 'click', closeSettingsModal);
+      on('btn-export-json', 'click', exportJSON);
+      on('btn-export-csv', 'click', exportCSV);
+      on('input-import-json', 'change', importJSON);
+      on('btn-load-samples', 'click', loadSampleJobsIntoLedger);
+      on('btn-show-clear-all', 'click', () => toggleResetConfirm(true));
+      on('btn-cancel-clear-all', 'click', () => toggleResetConfirm(false));
+      on('btn-confirm-clear-all', 'click', confirmClearAllEntries);
+
+      // Delete Confirmation Modal
+      on('btn-cancel-delete', 'click', closeDeleteModal);
+      on('btn-confirm-delete', 'click', confirmDeleteJob);
+    }
+
+    function init() {
+      try {
+        initPWA();
+        initTheme();
+        bindStaticUI();
+        buildFormPills();
+        initToastSwipe();
+        loadJobs();
+        renderAll();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
