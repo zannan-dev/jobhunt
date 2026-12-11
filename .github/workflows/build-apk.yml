@@ -7,17 +7,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
-          java-version: "17"
+          java-version: "21"
           distribution: "temurin"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
-      - run: npm install && npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+          node-version: "22"
+      - name: Setup Capacitor and Android
+        run: |
+          if [ ! -f package.json ]; then npm init -y; fi
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then npx cap init "JobHunt" "com.zannan.jobhunt" --web-dir=www; fi
+          if [ ! -d android ]; then npx cap add android; fi
+          npx cap sync android
+      - name: Build Debug APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v5
         with:
           name: JobHunt-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
