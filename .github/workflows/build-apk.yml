@@ -14,7 +14,7 @@ jobs:
           distribution: "temurin"
       - uses: actions/setup-node@v5
         with:
-          node-version: "22"
+          node-version: "24"
       - name: Setup Capacitor and Android
         run: |
           if [ ! -f package.json ]; then npm init -y; fi
