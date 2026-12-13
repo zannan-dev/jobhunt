@@ -7,10 +7,12 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -116,6 +118,23 @@ public class MainActivity extends Activity {
         return d;
     }
 
+    /** Standard Android ripple touch feedback, clipped to the button shape. */
+    private void addRipple(View view, float radiusDp) {
+        addRipple(view, radiusDp, false);
+    }
+
+    private void addRipple(View view, float radiusDp, boolean onFilled) {
+        int color = onFilled
+                ? Color.argb(72, 255, 255, 255)
+                : (p.dark ? Color.argb(46, 255, 255, 255)
+                        : Color.argb(36, 28, 25, 23));
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(Color.WHITE);
+        mask.setCornerRadius(dp(radiusDp));
+        view.setForeground(new RippleDrawable(
+                ColorStateList.valueOf(color), null, mask));
+    }
+
     private TextView text(String value, float sizeSp, int color, boolean bold,
                           boolean serif) {
         TextView view = new TextView(this);
@@ -164,6 +183,7 @@ public class MainActivity extends Activity {
         IconView iconView = new IconView(this, icon, iconColor, 1.9f);
         button.addView(iconView, new LinearLayout.LayoutParams(dp(17), dp(17)));
         button.setOnClickListener(listener);
+        addRipple(button, 10);
         return button;
     }
 
@@ -459,6 +479,7 @@ public class MainActivity extends Activity {
         IconView clearIcon = new IconView(this, "x", p.muted, 1.9f);
         clear.addView(clearIcon, new LinearLayout.LayoutParams(dp(15), dp(15)));
         clear.setContentDescription("Clear search");
+        addRipple(clear, 999);
         clear.setVisibility(searchQuery.isEmpty() ? View.GONE : View.VISIBLE);
         clear.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -475,6 +496,7 @@ public class MainActivity extends Activity {
         staleButton = row();
         staleButton.setPadding(dp(12), dp(10), dp(12), dp(10));
         staleButton.setContentDescription("Show applications waiting over 3 days");
+        addRipple(staleButton, 999);
         IconView clockIcon = new IconView(this, "clock", p.secondary, 1.9f);
         clockIcon.setId(10);
         staleButton.addView(clockIcon, new LinearLayout.LayoutParams(dp(14), dp(14)));
@@ -587,6 +609,7 @@ public class MainActivity extends Activity {
         button.setGravity(Gravity.CENTER);
         button.setBackground(rounded(p.terracotta, 0, 999));
         button.setContentDescription("New Lead");
+        addRipple(button, 999, true);
         IconView plus = new IconView(this, "plus", Color.WHITE, 2.6f);
         button.addView(plus, new LinearLayout.LayoutParams(dp(24), dp(24)));
         button.setOnClickListener(new View.OnClickListener() {
@@ -633,6 +656,7 @@ public class MainActivity extends Activity {
         if (active) {
             button.setBackground(rounded(p.terracotta, p.terracotta, 999));
         }
+        addRipple(button, 999, active);
 
         FrameLayout iconWrap = new FrameLayout(this);
         iconWrap.setClipChildren(false);
@@ -719,6 +743,7 @@ public class MainActivity extends Activity {
         TextView undoLabel = text("Undo", 12.5f, p.toastUndoText, true, false);
         undoLabel.setPadding(dp(5), 0, 0, 0);
         undo.addView(undoLabel);
+        addRipple(undo, 9, true);
         undo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -964,6 +989,7 @@ public class MainActivity extends Activity {
             reset.setGravity(Gravity.CENTER);
             reset.setBackground(rounded(p.paper, p.borderStrong, 11));
             reset.setPadding(dp(18), dp(9), dp(18), dp(9));
+            addRipple(reset, 11);
             reset.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -1009,6 +1035,7 @@ public class MainActivity extends Activity {
                 new LinearLayout.LayoutParams(dp(11), dp(11));
         chevronParams.setMarginStart(dp(2));
         pill.addView(chevron, chevronParams);
+        addRipple(pill, 8);
         pill.setOnClickListener(listener);
         return pill;
     }
@@ -1037,6 +1064,7 @@ public class MainActivity extends Activity {
         TextView labelView = text(label, 11.5f, fg, true, false);
         labelView.setPadding(dp(5), 0, 0, 0);
         button.addView(labelView);
+        addRipple(button, 8);
         button.setOnClickListener(listener);
         return button;
     }
@@ -1080,6 +1108,7 @@ public class MainActivity extends Activity {
             overdue.addView(clock, new LinearLayout.LayoutParams(dp(11), dp(11)));
             TextView overdueLabel = text(">3d · Log Nudge", 10.5f, p.ochre, true, false);
             overdueLabel.setPadding(dp(4), 0, 0, 0);
+            addRipple(overdue, 6);
             overdue.addView(overdueLabel);
             overdue.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -1259,6 +1288,7 @@ public class MainActivity extends Activity {
         LinearLayout editButton = new LinearLayout(this);
         editButton.setGravity(Gravity.CENTER);
         editButton.setContentDescription("Edit entry");
+        addRipple(editButton, 999);
         IconView editIcon = new IconView(this, "edit", p.muted, 1.9f);
         editButton.addView(editIcon, new LinearLayout.LayoutParams(dp(14), dp(14)));
         editButton.setMinimumHeight(dp(40));
@@ -1274,6 +1304,7 @@ public class MainActivity extends Activity {
         LinearLayout deleteButton = new LinearLayout(this);
         deleteButton.setGravity(Gravity.CENTER);
         deleteButton.setContentDescription("Delete entry");
+        addRipple(deleteButton, 999);
         IconView deleteIcon = new IconView(this, "trash", p.muted, 1.9f);
         deleteButton.addView(deleteIcon, new LinearLayout.LayoutParams(dp(14), dp(14)));
         deleteButton.setMinimumHeight(dp(40));
@@ -1567,6 +1598,7 @@ public class MainActivity extends Activity {
                 IconView check = new IconView(this, "check", p.terracotta, 2.3f);
                 item.addView(check, new LinearLayout.LayoutParams(dp(16), dp(16)));
             }
+            addRipple(item, 11);
             item.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -1833,6 +1865,7 @@ public class MainActivity extends Activity {
                 label.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 chip.addView(label);
                 chip.setContentDescription("Source " + value);
+                addRipple(chip, 999);
                 chip.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1908,6 +1941,7 @@ public class MainActivity extends Activity {
                             9, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
                 }
                 chip.addView(label);
+                addRipple(chip, 12);
                 chip.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
@@ -1941,6 +1975,7 @@ public class MainActivity extends Activity {
         LinearLayout reminderRow = row();
         reminderRow.setBackground(rounded(p.card, p.hairline, 13));
         reminderRow.setPadding(dp(14), dp(12), dp(10), dp(12));
+        addRipple(reminderRow, 13);
         IconView reminderIcon = new IconView(this, "clock", p.terracotta, 2f);
         reminderRow.addView(reminderIcon,
                 new LinearLayout.LayoutParams(dp(18), dp(18)));
@@ -1976,6 +2011,7 @@ public class MainActivity extends Activity {
             TextView option = text(reminderTypeLabels[i], 13, p.secondary, true, false);
             option.setGravity(Gravity.CENTER);
             option.setMinHeight(dp(44));
+            addRipple(option, 10);
             option.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -2173,6 +2209,7 @@ public class MainActivity extends Activity {
         detailsToggle.setId(103);
         detailsToggle.setBackground(rounded(p.card, p.hairline, 13));
         detailsToggle.setPadding(dp(14), dp(12), dp(14), dp(12));
+        addRipple(detailsToggle, 13);
         LinearLayout toggleText = column();
         final TextView toggleTitle = text(
                 hasDetails ? "Contact & job details" : "Add contact & job details",
@@ -2219,6 +2256,7 @@ public class MainActivity extends Activity {
         cancel.setGravity(Gravity.CENTER);
         cancel.setMinHeight(dp(56));
         cancel.setBackground(rounded(p.card, p.borderStrong, 14));
+        addRipple(cancel, 14);
         cancel.setPadding(dp(18), dp(12), dp(18), dp(12));
         cancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2233,6 +2271,7 @@ public class MainActivity extends Activity {
         save.setGravity(Gravity.CENTER);
         save.setMinHeight(dp(56));
         save.setBackground(rounded(p.terracotta, 0, 14));
+        addRipple(save, 14, true);
         save.setPadding(dp(16), dp(12), dp(16), dp(12));
         save.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2420,6 +2459,7 @@ public class MainActivity extends Activity {
         TextView labelView = text(label, 13, color, true, false);
         labelView.setPadding(dp(8), 0, 0, 0);
         card.addView(labelView);
+        addRipple(card, 12);
         card.setOnClickListener(listener);
         return card;
     }
@@ -2455,6 +2495,7 @@ public class MainActivity extends Activity {
             option.setMinHeight(dp(44));
             option.setBackground(selected
                     ? rounded(p.terracotta, 0, 10) : null);
+            addRipple(option, 10, selected);
             option.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -2552,6 +2593,7 @@ public class MainActivity extends Activity {
         addPlatform.setGravity(Gravity.CENTER);
         addPlatform.setMinHeight(dp(46));
         addPlatform.setBackground(rounded(p.terracotta, 0, 12));
+        addRipple(addPlatform, 12, true);
         addPlatform.setPadding(dp(16), dp(10), dp(16), dp(10));
         addPlatform.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2678,6 +2720,7 @@ public class MainActivity extends Activity {
         cancel.setGravity(Gravity.CENTER);
         cancel.setMinHeight(dp(52));
         cancel.setBackground(rounded(p.paper, p.borderStrong, 12));
+        addRipple(cancel, 12);
         cancel.setPadding(dp(14), dp(12), dp(14), dp(12));
         cancel.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2691,6 +2734,7 @@ public class MainActivity extends Activity {
         confirm.setGravity(Gravity.CENTER);
         confirm.setMinHeight(dp(52));
         confirm.setBackground(rounded(p.terracotta, 0, 12));
+        addRipple(confirm, 12, true);
         confirm.setPadding(dp(14), dp(12), dp(14), dp(12));
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2729,6 +2773,7 @@ public class MainActivity extends Activity {
         TextView keep = text("Keep", 13, p.ink, true, false);
         keep.setGravity(Gravity.CENTER);
         keep.setBackground(rounded(p.paper, p.borderStrong, 11));
+        addRipple(keep, 11);
         keep.setPadding(dp(12), dp(10), dp(12), dp(10));
         keep.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2741,6 +2786,7 @@ public class MainActivity extends Activity {
         TextView remove = text("Remove", 13, Color.WHITE, true, false);
         remove.setGravity(Gravity.CENTER);
         remove.setBackground(rounded(p.crimson, 0, 11));
+        addRipple(remove, 11, true);
         remove.setPadding(dp(12), dp(10), dp(12), dp(10));
         remove.setOnClickListener(new View.OnClickListener() {
             @Override
