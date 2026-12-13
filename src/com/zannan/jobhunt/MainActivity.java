@@ -32,7 +32,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -96,7 +95,7 @@ public class MainActivity extends Activity {
     private TextView toastMessage;
     private View toastUndo;
     private FrameLayout overlay;
-    private LinearLayout splash;
+    private FrameLayout splash;
     private boolean splashHidden = false;
     private long splashShownAt;
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -373,67 +372,41 @@ public class MainActivity extends Activity {
 
     // ---------- splash ----------
 
-    private LinearLayout buildSplash() {
-        LinearLayout layout = column();
-        layout.setGravity(Gravity.CENTER);
+    private FrameLayout buildSplash() {
+        // The icon sits at the exact centre of the screen, matching the
+        // system splash screen, so the handover has no jump in position
+        // or background colour. Title fades in below it.
+        FrameLayout layout = new FrameLayout(this);
         layout.setBackgroundColor(p.paper);
-        layout.setPadding(dp(32), dp(32), dp(32), dp(32));
 
         ImageView icon = new ImageView(this);
         icon.setId(1);
         icon.setImageResource(R.drawable.splash_icon);
         icon.setContentDescription("JobHunt");
-        LinearLayout.LayoutParams iconParams =
-                new LinearLayout.LayoutParams(dp(112), dp(112));
-        iconParams.gravity = Gravity.CENTER_HORIZONTAL;
+        FrameLayout.LayoutParams iconParams =
+                new FrameLayout.LayoutParams(dp(112), dp(112));
+        iconParams.gravity = Gravity.CENTER;
         layout.addView(icon, iconParams);
 
         TextView title = text("JobHunt", 36, p.ink, true, true);
         title.setId(2);
         title.setGravity(Gravity.CENTER);
-        title.setPadding(0, dp(22), 0, 0);
-        layout.addView(title);
-
-        TextView tagline = text("Your Dubai job hunt, beautifully organised.",
-                15, p.muted, false, false);
-        tagline.setId(3);
-        tagline.setGravity(Gravity.CENTER);
-        tagline.setPadding(0, dp(8), 0, dp(34));
-        layout.addView(tagline);
-
-        ProgressBar progress = new ProgressBar(
-                this, null, android.R.attr.progressBarStyleHorizontal);
-        progress.setId(4);
-        progress.setIndeterminate(true);
-        progress.getIndeterminateDrawable().setTint(p.terracotta);
-        LinearLayout.LayoutParams progressParams =
-                new LinearLayout.LayoutParams(dp(128), dp(4));
-        progressParams.gravity = Gravity.CENTER_HORIZONTAL;
-        layout.addView(progress, progressParams);
+        FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        titleParams.gravity = Gravity.CENTER;
+        // Below the centred icon: half the icon + gap + half the title.
+        title.setTranslationY(dp(56 + 22 + 21));
+        layout.addView(title, titleParams);
         return layout;
     }
 
     private void animateSplashIn() {
-        View icon = splash.findViewById(1);
         View title = splash.findViewById(2);
-        View tagline = splash.findViewById(3);
-        View progress = splash.findViewById(4);
-        icon.setAlpha(0f);
-        icon.setScaleX(0.78f);
-        icon.setScaleY(0.78f);
-        icon.setTranslationY(dp(14));
-        icon.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
-                .setDuration(620).start();
         title.setAlpha(0f);
-        title.setTranslationY(dp(16));
-        title.animate().alpha(1f).translationY(0f)
-                .setStartDelay(160).setDuration(520).start();
-        tagline.setAlpha(0f);
-        tagline.setTranslationY(dp(12));
-        tagline.animate().alpha(1f).translationY(0f)
-                .setStartDelay(280).setDuration(520).start();
-        progress.setAlpha(0f);
-        progress.animate().alpha(1f).setStartDelay(420).setDuration(420).start();
+        title.setTranslationY(dp(56 + 22 + 21 + 10));
+        title.animate().alpha(1f).translationY(dp(56 + 22 + 21))
+                .setStartDelay(140).setDuration(480).start();
     }
 
     private void hideSplash() {
@@ -655,7 +628,7 @@ public class MainActivity extends Activity {
     private View buildFab() {
         LinearLayout button = new LinearLayout(this);
         button.setGravity(Gravity.CENTER);
-        button.setBackground(rounded(p.terracotta, 0, 16));
+        button.setBackground(rounded(p.terracotta, 0, 999));
         button.setContentDescription("New Lead");
         IconView plus = new IconView(this, "plus", Color.WHITE, 2.6f);
         button.addView(plus, new LinearLayout.LayoutParams(dp(24), dp(24)));
@@ -2661,17 +2634,18 @@ public class MainActivity extends Activity {
         // Platforms / sources for the add-lead Source selector. Add and
         // delete update this list in place; the sheet never reopens.
         TextView platformsLabel = text("Platforms", 13, p.ink, true, false);
-        platformsLabel.setPadding(dp(2), dp(22), 0, dp(8));
+        platformsLabel.setPadding(dp(2), dp(18), 0, dp(6));
         body.addView(platformsLabel);
 
-        TextView platformsHint = text("Shown as Source when you add a lead. "
-                + "Choosing Referral puts the lead in the Referrals tab.",
+        TextView platformsHint = text(
+                "Source options for new leads. Referral goes to the Referrals tab.",
                 12, p.muted, false, false);
-        platformsHint.setLineSpacing(dp(3), 1f);
-        platformsHint.setPadding(dp(2), 0, 0, dp(10));
+        platformsHint.setPadding(dp(2), 0, 0, dp(8));
         body.addView(platformsHint);
 
         final LinearLayout platformList = column();
+        platformList.setBackground(rounded(p.card, p.hairline, 14));
+        platformList.setPadding(dp(4), dp(4), dp(4), dp(4));
         body.addView(platformList);
 
         final Runnable[] refreshPlatforms = new Runnable[1];
@@ -2682,23 +2656,31 @@ public class MainActivity extends Activity {
                 if (platforms.isEmpty()) {
                     TextView empty = text("No platforms yet. Add one below.",
                             12.5f, p.muted, false, false);
-                    empty.setPadding(dp(2), dp(4), 0, dp(4));
+                    empty.setPadding(dp(10), dp(10), dp(10), dp(10));
                     platformList.addView(empty);
                     return;
                 }
                 for (int i = 0; i < platforms.size(); i++) {
                     final String platform = platforms.get(i);
+                    if (i > 0) {
+                        View divider = new View(MainActivity.this);
+                        divider.setBackgroundColor(p.hairline);
+                        LinearLayout.LayoutParams dividerParams =
+                                new LinearLayout.LayoutParams(
+                                        ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                        dividerParams.setMarginStart(dp(10));
+                        platformList.addView(divider, dividerParams);
+                    }
                     LinearLayout item = row();
-                    item.setBackground(rounded(p.card, p.hairline, 12));
-                    item.setPadding(dp(14), dp(6), dp(6), dp(6));
-                    item.setMinimumHeight(dp(52));
-                    TextView label = text(platform, 14, p.ink, true, false);
+                    item.setPadding(dp(10), dp(2), dp(2), dp(2));
+                    item.setMinimumHeight(dp(44));
+                    TextView label = text(platform, 13.5f, p.ink, true, false);
                     label.setSingleLine(true);
                     label.setEllipsize(
                             android.text.TextUtils.TruncateAt.END);
                     item.addView(label, weightParams(1f));
                     LinearLayout delete = iconButton("trash", p.crimson,
-                            p.card, p.hairline, "Delete " + platform,
+                            0, 0, "Delete " + platform,
                             new View.OnClickListener() {
                                 @Override
                                 public void onClick(View v) {
@@ -2708,10 +2690,8 @@ public class MainActivity extends Activity {
                                 }
                             });
                     item.addView(delete,
-                            new LinearLayout.LayoutParams(dp(40), dp(40)));
-                    LinearLayout.LayoutParams itemParams = matchWrap();
-                    itemParams.setMargins(0, i == 0 ? 0 : dp(8), 0, 0);
-                    platformList.addView(item, itemParams);
+                            new LinearLayout.LayoutParams(dp(38), dp(38)));
+                    platformList.addView(item, matchWrap());
                 }
             }
         };
@@ -2723,12 +2703,15 @@ public class MainActivity extends Activity {
                 InputType.TYPE_CLASS_TEXT
                         | InputType.TYPE_TEXT_FLAG_CAP_WORDS, false,
                 android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        platformInput.setMinHeight(dp(46));
+        platformInput.setTextSize(14);
+        platformInput.setPadding(dp(12), dp(10), dp(12), dp(10));
         addPlatformRow.addView(platformInput, weightParams(1f));
         TextView addPlatform = text("Add", 14, Color.WHITE, true, false);
         addPlatform.setGravity(Gravity.CENTER);
-        addPlatform.setMinHeight(dp(52));
+        addPlatform.setMinHeight(dp(46));
         addPlatform.setBackground(rounded(p.terracotta, 0, 12));
-        addPlatform.setPadding(dp(20), dp(12), dp(20), dp(12));
+        addPlatform.setPadding(dp(16), dp(10), dp(16), dp(10));
         addPlatform.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -2765,7 +2748,7 @@ public class MainActivity extends Activity {
         addParams.setMarginStart(dp(10));
         addPlatformRow.addView(addPlatform, addParams);
         LinearLayout.LayoutParams addRowParams = matchWrap();
-        addRowParams.setMargins(0, dp(12), 0, 0);
+        addRowParams.setMargins(0, dp(8), 0, 0);
         body.addView(addPlatformRow, addRowParams);
 
         // Backup

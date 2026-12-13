@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="paper">#FAF8F5</color>
+    <color name="paper_night">#171412</color>
     <color name="terracotta">#C2410C</color>
     <color name="ink">#1C1917</color>
 </resources>
