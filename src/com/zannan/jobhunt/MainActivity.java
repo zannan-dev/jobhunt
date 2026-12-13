@@ -73,7 +73,6 @@ public class MainActivity extends Activity {
     private String searchQuery = "";
     private boolean staleOnly = false;
     private List<Job> undoSnapshot = null;
-    private boolean animateCards = true;
     private boolean suppressSearchWatcher;
 
     private FrameLayout root;
@@ -156,22 +155,6 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
-    /** Soft press-scale feedback, like the web app's :active states. */
-    private void addPressEffect(final View view) {
-        view.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, MotionEvent event) {
-                if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(90).start();
-                } else if (event.getAction() == MotionEvent.ACTION_UP
-                        || event.getAction() == MotionEvent.ACTION_CANCEL) {
-                    v.animate().scaleX(1f).scaleY(1f).setDuration(130).start();
-                }
-                return false;
-            }
-        });
-    }
-
     private LinearLayout iconButton(String icon, int iconColor, int bg, int border,
                                     String description, View.OnClickListener listener) {
         LinearLayout button = new LinearLayout(this);
@@ -181,7 +164,6 @@ public class MainActivity extends Activity {
         IconView iconView = new IconView(this, icon, iconColor, 1.9f);
         button.addView(iconView, new LinearLayout.LayoutParams(dp(17), dp(17)));
         button.setOnClickListener(listener);
-        addPressEffect(button);
         return button;
     }
 
@@ -349,13 +331,6 @@ public class MainActivity extends Activity {
             root.addView(splash, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
-            headerLayout.setAlpha(0f);
-            dock.setAlpha(0f);
-            dock.setTranslationY(dp(24));
-            fab.setAlpha(0f);
-            fab.setScaleX(0.6f);
-            fab.setScaleY(0.6f);
-            animateSplashIn();
         }
 
         setContentView(root);
@@ -367,7 +342,7 @@ public class MainActivity extends Activity {
                     "android.permission.POST_NOTIFICATIONS"}, 7003);
         }
         Reminders.scheduleAll(this, jobs);
-        renderAll(true);
+        renderAll();
     }
 
     // ---------- splash ----------
@@ -409,14 +384,6 @@ public class MainActivity extends Activity {
         return layout;
     }
 
-    private void animateSplashIn() {
-        View title = splash.findViewById(2);
-        title.setAlpha(0f);
-        title.setTranslationY(dp(80 + 20 + 21 + 10));
-        title.animate().alpha(1f).translationY(dp(80 + 20 + 21))
-                .setStartDelay(140).setDuration(480).start();
-    }
-
     private void hideSplash() {
         if (splashHidden || splash == null) return;
         long elapsed = System.currentTimeMillis() - splashShownAt;
@@ -430,23 +397,8 @@ public class MainActivity extends Activity {
             return;
         }
         splashHidden = true;
-        headerLayout.setTranslationY(-dp(10));
-        headerLayout.animate().alpha(1f).translationY(0f).setDuration(450).start();
-        dock.animate().alpha(1f).translationY(0f)
-                .setStartDelay(120).setDuration(500).start();
-        fab.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                .setStartDelay(300).setDuration(420).start();
-        animateCards = true;
         renderList();
-        splash.animate().alpha(0f).scaleX(1.045f).scaleY(1.045f)
-                .setDuration(440)
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        splash.setVisibility(View.GONE);
-                    }
-                })
-                .start();
+        splash.setVisibility(View.GONE);
     }
 
     // ---------- header ----------
@@ -496,7 +448,6 @@ public class MainActivity extends Activity {
                     clearSearchButton.setVisibility(
                             searchQuery.isEmpty() ? View.GONE : View.VISIBLE);
                 }
-                animateCards = false;
                 pendingScrollTop = true;
                 renderList();
             }
@@ -514,7 +465,6 @@ public class MainActivity extends Activity {
             public void onClick(View v) {
                 searchQuery = "";
                 searchInput.setText("");
-                animateCards = false;
                 renderList();
             }
         });
@@ -537,10 +487,9 @@ public class MainActivity extends Activity {
                 staleOnly = !staleOnly;
                 if (staleOnly) activeTab = "all";
                 pendingScrollTop = true;
-                renderAll(true);
+                renderAll();
             }
         });
-        addPressEffect(staleButton);
         LinearLayout.LayoutParams staleParams =
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -646,7 +595,6 @@ public class MainActivity extends Activity {
                 showJobForm(null);
             }
         });
-        addPressEffect(button);
         return button;
     }
 
@@ -732,7 +680,6 @@ public class MainActivity extends Activity {
                 setActiveTab(tab);
             }
         });
-        addPressEffect(button);
         button.setLayoutParams(weightParams(1f));
         return button;
     }
@@ -778,7 +725,6 @@ public class MainActivity extends Activity {
                 undoLastAction();
             }
         });
-        addPressEffect(undo);
         toastUndo = undo;
         toast.addView(undo);
 
@@ -797,8 +743,6 @@ public class MainActivity extends Activity {
                     float dy = event.getRawY() - startY;
                     v.setTranslationX(dx);
                     v.setTranslationY(Math.max(0, dy));
-                    v.setAlpha(Math.max(0.25f,
-                            1f - Math.max(Math.abs(dx), Math.abs(dy)) / dp(220)));
                     return true;
                 } else if (event.getAction() == MotionEvent.ACTION_UP
                         || event.getAction() == MotionEvent.ACTION_CANCEL) {
@@ -807,8 +751,8 @@ public class MainActivity extends Activity {
                     if (Math.abs(dx) > dp(90) || dy > dp(60)) {
                         hideToast();
                     } else {
-                        v.animate().translationX(0).translationY(0).alpha(1f)
-                                .setDuration(200).start();
+                        v.setTranslationX(0);
+                        v.setTranslationY(0);
                     }
                     return true;
                 }
@@ -824,10 +768,8 @@ public class MainActivity extends Activity {
         toastUndo.setVisibility(snapshot != null ? View.VISIBLE : View.GONE);
         if (toastHideRunnable != null) handler.removeCallbacks(toastHideRunnable);
         toastView.setVisibility(View.VISIBLE);
-        toastView.setAlpha(0f);
         toastView.setTranslationX(0);
-        toastView.setTranslationY(dp(24));
-        toastView.animate().alpha(1f).translationY(0).setDuration(280).start();
+        toastView.setTranslationY(0);
         toastHideRunnable = new Runnable() {
             @Override
             public void run() {
@@ -839,17 +781,9 @@ public class MainActivity extends Activity {
 
     private void hideToast() {
         if (toastView.getVisibility() != View.VISIBLE) return;
-        toastView.animate().alpha(0f).translationY(dp(24)).setDuration(240)
-                .withEndAction(new Runnable() {
-                    @Override
-                    public void run() {
-                        toastView.setVisibility(View.GONE);
-                        toastView.setTranslationX(0);
-                        toastView.setTranslationY(0);
-                        toastView.setAlpha(1f);
-                    }
-                })
-                .start();
+        toastView.setVisibility(View.GONE);
+        toastView.setTranslationX(0);
+        toastView.setTranslationY(0);
     }
 
     private void undoLastAction() {
@@ -858,7 +792,7 @@ public class MainActivity extends Activity {
         jobs.addAll(Job.cloneList(undoSnapshot));
         undoSnapshot = null;
         saveJobs();
-        renderAll(true);
+        renderAll();
         toastMessage.setText("Action undone");
         toastUndo.setVisibility(View.GONE);
         if (toastHideRunnable != null) handler.removeCallbacks(toastHideRunnable);
@@ -875,7 +809,7 @@ public class MainActivity extends Activity {
         activeTab = tab;
         staleOnly = false;
         pendingScrollTop = true;
-        renderAll(true);
+        renderAll();
     }
 
     @Override
@@ -886,8 +820,7 @@ public class MainActivity extends Activity {
         Reminders.scheduleAll(this, jobs);
     }
 
-    private void renderAll(boolean animate) {
-        animateCards = animate;
+    private void renderAll() {
         updateStaleButton();
         renderDock();
         boolean settings = activeTab.equals("settings");
@@ -947,22 +880,12 @@ public class MainActivity extends Activity {
                 card = buildJobCard(job);
                 cardCache.put(tag, card);
             }
-            card.animate().cancel();
             card.setAlpha(1f);
             card.setTranslationY(0);
-            if (animateCards && splashHidden) {
-                card.setAlpha(0f);
-                card.setTranslationY(dp(14));
-                card.animate().alpha(1f).translationY(0)
-                        .setStartDelay(Math.min(i, 8) * 45L)
-                        .setDuration(380)
-                        .start();
-            }
             LinearLayout.LayoutParams cardParams = matchWrap();
             cardParams.setMargins(0, 0, 0, dp(12));
             listContainer.addView(card, cardParams);
         }
-        animateCards = false;
         listScroll.post(new Runnable() {
             @Override
             public void run() {
@@ -1047,10 +970,9 @@ public class MainActivity extends Activity {
                     searchQuery = "";
                     staleOnly = false;
                     if (searchInput != null) searchInput.setText("");
-                    renderAll(true);
+                    renderAll();
                 }
             });
-            addPressEffect(reset);
             LinearLayout.LayoutParams resetParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1058,9 +980,6 @@ public class MainActivity extends Activity {
             card.addView(reset, resetParams);
         }
 
-        card.setAlpha(0f);
-        card.setTranslationY(dp(14));
-        card.animate().alpha(1f).translationY(0).setDuration(420).start();
         emptyContainer.addView(card, matchWrap());
     }
 
@@ -1091,7 +1010,6 @@ public class MainActivity extends Activity {
         chevronParams.setMarginStart(dp(2));
         pill.addView(chevron, chevronParams);
         pill.setOnClickListener(listener);
-        addPressEffect(pill);
         return pill;
     }
 
@@ -1120,7 +1038,6 @@ public class MainActivity extends Activity {
         labelView.setPadding(dp(5), 0, 0, 0);
         button.addView(labelView);
         button.setOnClickListener(listener);
-        addPressEffect(button);
         return button;
     }
 
@@ -1170,7 +1087,6 @@ public class MainActivity extends Activity {
                     nudgeJob(job.id);
                 }
             });
-            addPressEffect(overdue);
             metaTop.addView(overdue);
         }
         left.addView(metaTop);
@@ -1353,7 +1269,6 @@ public class MainActivity extends Activity {
                 showJobForm(job);
             }
         });
-        addPressEffect(editButton);
         footer.addView(editButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         LinearLayout deleteButton = new LinearLayout(this);
@@ -1369,7 +1284,6 @@ public class MainActivity extends Activity {
                 showDeleteDialog(job);
             }
         });
-        addPressEffect(deleteButton);
         footer.addView(deleteButton, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         content.addView(footer);
@@ -1407,7 +1321,7 @@ public class MainActivity extends Activity {
             note = " · Moved to " + job.stageLabel();
         }
         saveJobs();
-        renderAll(false);
+        renderAll();
         showToast("Status → " + newStatus + note, previous);
     }
 
@@ -1421,7 +1335,7 @@ public class MainActivity extends Activity {
         job.stage = Job.deriveStage(job.source, job.status);
         job.updatedAt = System.currentTimeMillis();
         saveJobs();
-        renderAll(false);
+        renderAll();
         showToast("Applied · Moved \"" + job.title + "\" to "
                 + job.stageLabel(), previous);
     }
@@ -1432,7 +1346,7 @@ public class MainActivity extends Activity {
         List<Job> previous = Job.cloneList(jobs);
         job.updatedAt = System.currentTimeMillis();
         saveJobs();
-        renderAll(false);
+        renderAll();
         showToast("Follow-up nudge logged · Timer reset", previous);
     }
 
@@ -1444,7 +1358,7 @@ public class MainActivity extends Activity {
         handler.postDelayed(new Runnable() {
             @Override
             public void run() {
-                renderAll(false);
+                renderAll();
             }
         }, 350);
     }
@@ -1504,21 +1418,12 @@ public class MainActivity extends Activity {
     }
 
     private void showOverlay(View sheet, boolean center) {
-        showOverlay(sheet, center, true);
-    }
-
-    private void showOverlay(View sheet, boolean center, boolean animate) {
         if (dock != null) dock.setVisibility(View.INVISIBLE);
         if (fab != null) fab.setVisibility(View.INVISIBLE);
         overlay.removeAllViews();
         overlay.setBackgroundColor(Color.argb(158, 20, 18, 16));
         overlay.setVisibility(View.VISIBLE);
-        if (animate) {
-            overlay.setAlpha(0f);
-            overlay.animate().alpha(1f).setDuration(220).start();
-        } else {
-            overlay.setAlpha(1f);
-        }
+        overlay.setAlpha(1f);
         overlay.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1541,50 +1446,27 @@ public class MainActivity extends Activity {
         if (center) {
             params.gravity = Gravity.CENTER;
             params.setMargins(dp(16), dp(16), dp(16), dp(16));
-            if (animate) {
-                sheet.setAlpha(0f);
-                sheet.setScaleX(0.94f);
-                sheet.setScaleY(0.94f);
-            }
             overlay.addView(sheet, params);
-            if (animate) {
-                sheet.animate().alpha(1f).scaleX(1f).scaleY(1f)
-                        .setDuration(260).start();
-            }
         } else {
             params.gravity = Gravity.BOTTOM;
             // Keep a small gap below the status bar when a sheet is
             // stretched to the top.
             params.setMargins(0, dp(16), 0, 0);
-            sheet.setTranslationY(animate ? dp(560) : 0);
+            sheet.setTranslationY(0);
             overlay.addView(sheet, params);
-            if (animate) {
-                sheet.animate().translationY(0).setDuration(340).start();
-            }
         }
     }
 
     private void closeOverlay() {
         if (overlay.getVisibility() != View.VISIBLE) return;
         hideKeyboard();
-        final View sheet = overlay.getChildCount() > 0 ? overlay.getChildAt(0) : null;
-        overlay.animate().alpha(0f).setDuration(200).start();
-        if (sheet != null) {
-            sheet.animate().translationY(dp(480)).setDuration(260).start();
+        overlay.setVisibility(View.GONE);
+        overlay.removeAllViews();
+        if (dock != null) dock.setVisibility(View.VISIBLE);
+        if (fab != null) {
+            fab.setVisibility(activeTab.equals("settings")
+                    ? View.GONE : View.VISIBLE);
         }
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                overlay.setVisibility(View.GONE);
-                overlay.removeAllViews();
-                overlay.setAlpha(1f);
-                if (dock != null) dock.setVisibility(View.VISIBLE);
-                if (fab != null) {
-                    fab.setVisibility(activeTab.equals("settings")
-                            ? View.GONE : View.VISIBLE);
-                }
-            }
-        }, 270);
     }
 
     private boolean overlayOpen() {
@@ -1697,7 +1579,6 @@ public class MainActivity extends Activity {
                     }, 120);
                 }
             });
-            addPressEffect(item);
             LinearLayout.LayoutParams params = matchWrap();
             params.setMargins(0, 0, 0, dp(8));
             body.addView(item, params);
@@ -1851,7 +1732,6 @@ public class MainActivity extends Activity {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
                     startY = event.getRawY();
                     startTime = System.currentTimeMillis();
-                    sheet.animate().cancel();
                     sheet.setTranslationY(0);
                     if (!sheetExpanded[0] && collapsedHeight[0] == 0
                             && sheet.getHeight() > 0) {
@@ -1961,7 +1841,6 @@ public class MainActivity extends Activity {
                                 selectedSource[0]);
                     }
                 });
-                addPressEffect(chip);
                 sourcePills.add(chip);
                 sourceFlow.addView(chip, new ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2036,7 +1915,6 @@ public class MainActivity extends Activity {
                         stylePills(statusPills, Job.STATUSES, selectedStatus[0]);
                     }
                 });
-                addPressEffect(chip);
                 statusPills.add(chip);
                 LinearLayout.LayoutParams chipParams = weightParams(1f);
                 chipParams.height = dp(54);
@@ -2104,7 +1982,6 @@ public class MainActivity extends Activity {
                     reminderType[0] = type;
                 }
             });
-            addPressEffect(option);
             reminderTypeOptions.add(option);
             reminderTypeRow.addView(option, weightParams(1f));
         }
@@ -2204,7 +2081,6 @@ public class MainActivity extends Activity {
                         calendar.get(java.util.Calendar.DAY_OF_MONTH)).show();
             }
         });
-        addPressEffect(reminderRow);
         // Clear/type clicks also refresh
         reminderClear.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2320,23 +2196,17 @@ public class MainActivity extends Activity {
                 details.setVisibility(expanding ? View.VISIBLE : View.GONE);
                 toggleTitle.setText(expanding
                         ? "Contact & job details" : "Add contact & job details");
-                toggleChevron.animate().rotation(expanding ? 180f : 0f)
-                        .setDuration(220).start();
+                toggleChevron.setRotation(expanding ? 180f : 0f);
                 if (expanding) {
-                    details.setAlpha(0f);
-                    details.setTranslationY(dp(10));
-                    details.animate().alpha(1f).translationY(0)
-                            .setDuration(280).start();
                     scroll.post(new Runnable() {
                         @Override
                         public void run() {
-                            scroll.smoothScrollTo(0, body.getHeight());
+                            scroll.scrollTo(0, body.getHeight());
                         }
                     });
                 }
             }
         });
-        addPressEffect(detailsToggle);
         LinearLayout.LayoutParams toggleParams = matchWrap();
         toggleParams.setMargins(0, dp(18), 0, 0);
         body.addView(detailsToggle, toggleParams);
@@ -2356,7 +2226,6 @@ public class MainActivity extends Activity {
                 closeOverlay();
             }
         });
-        addPressEffect(cancel);
         footer.addView(cancel);
 
         TextView save = text(existing == null ? "Save Lead" : "Save Changes",
@@ -2372,9 +2241,6 @@ public class MainActivity extends Activity {
                 if (title.isEmpty()) {
                     titleInput.setBackground(rounded(p.card, p.crimson, 12));
                     titleError.setVisibility(View.VISIBLE);
-                    android.animation.ObjectAnimator.ofFloat(titleInput,
-                            "translationX", 0f, dp(8), -dp(8), dp(5), -dp(5), 0f)
-                            .setDuration(320).start();
                     titleInput.requestFocus();
                     // Scroll to the first error on every attempt, not just
                     // the first: if the user scrolled away and taps Save
@@ -2387,7 +2253,7 @@ public class MainActivity extends Activity {
                             int y = titleField != null
                                     ? Math.max(0, titleField.getTop() - dp(12))
                                     : 0;
-                            scroll.smoothScrollTo(0, y);
+                            scroll.scrollTo(0, y);
                         }
                     };
                     scroll.post(scrollToError);
@@ -2421,12 +2287,11 @@ public class MainActivity extends Activity {
                 }
                 saveJobs();
                 closeOverlay();
-                renderAll(false);
+                renderAll();
                 showToast(existing == null
                         ? "New job lead saved" : "Lead updated", previous);
             }
         });
-        addPressEffect(save);
         LinearLayout.LayoutParams saveParams = weightParams(1f);
         saveParams.setMarginStart(dp(10));
         footer.addView(save, saveParams);
@@ -2454,45 +2319,34 @@ public class MainActivity extends Activity {
             collapsedHeight[0] = startHeight;
         }
         expanded[0] = expand;
-        // Keep the scroll weighted during the animation so the footer stays
-        // pinned and no blank gap opens under it; unweight on collapse end.
+        // Keep the scroll weighted while expanded so the footer stays
+        // pinned and no blank gap opens under it; unweight on collapse.
         scroll.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         if (expand) {
             final View details = sheet.findViewById(100);
             if (details != null && details.getVisibility() != View.VISIBLE) {
                 details.setVisibility(View.VISIBLE);
-                details.setAlpha(0f);
-                details.setTranslationY(dp(10));
-                details.animate().alpha(1f).translationY(0)
-                        .setDuration(300).start();
                 TextView toggleTitle = (TextView) sheet.findViewById(101);
                 if (toggleTitle != null) {
                     toggleTitle.setText("Contact & job details");
                 }
                 View chevron = sheet.findViewById(102);
                 if (chevron != null) {
-                    chevron.animate().rotation(180f).setDuration(220).start();
+                    chevron.setRotation(180f);
                 }
                 final View toggle = sheet.findViewById(103);
-                scroll.postDelayed(new Runnable() {
+                scroll.post(new Runnable() {
                     @Override
                     public void run() {
                         if (toggle != null) {
-                            scroll.smoothScrollTo(0, Math.max(0, toggle.getTop() - dp(8)));
+                            scroll.scrollTo(0, Math.max(0, toggle.getTop() - dp(8)));
                         }
                     }
-                }, 340);
+                });
             }
         }
-        int targetHeight;
-        if (expand) {
-            targetHeight = overlay.getHeight() - dp(16);
-        } else {
-            targetHeight = collapsedHeight[0] > 0
-                    ? collapsedHeight[0] : startHeight;
-        }
-        if (targetHeight <= 0 || startHeight <= 0) {
+        if (startHeight <= 0) {
             ViewGroup.LayoutParams params = sheet.getLayoutParams();
             params.height = expand ? ViewGroup.LayoutParams.MATCH_PARENT
                     : ViewGroup.LayoutParams.WRAP_CONTENT;
@@ -2505,35 +2359,16 @@ public class MainActivity extends Activity {
             scroll.requestLayout();
             return;
         }
-        android.animation.ValueAnimator animator =
-                android.animation.ValueAnimator.ofInt(startHeight, targetHeight);
-        animator.setDuration(320);
-        animator.setInterpolator(new android.view.animation.DecelerateInterpolator());
-        animator.addUpdateListener(new android.animation.ValueAnimator.AnimatorUpdateListener() {
-            @Override
-            public void onAnimationUpdate(android.animation.ValueAnimator animation) {
-                ViewGroup.LayoutParams params = sheet.getLayoutParams();
-                params.height = (Integer) animation.getAnimatedValue();
-                sheet.setLayoutParams(params);
-            }
-        });
-        animator.addListener(new android.animation.AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(android.animation.Animator animation) {
-                ViewGroup.LayoutParams params = sheet.getLayoutParams();
-                params.height = expanded[0]
-                        ? ViewGroup.LayoutParams.MATCH_PARENT
-                        : ViewGroup.LayoutParams.WRAP_CONTENT;
-                sheet.setLayoutParams(params);
-                if (!expanded[0]) {
-                    scroll.setLayoutParams(new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT));
-                }
-                scroll.requestLayout();
-            }
-        });
-        animator.start();
+        ViewGroup.LayoutParams params = sheet.getLayoutParams();
+        params.height = expand
+                ? ViewGroup.LayoutParams.MATCH_PARENT
+                : ViewGroup.LayoutParams.WRAP_CONTENT;
+        sheet.setLayoutParams(params);
+        if (!expand) {
+            scroll.setLayoutParams(new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         scroll.requestLayout();
     }
 
@@ -2586,7 +2421,6 @@ public class MainActivity extends Activity {
         labelView.setPadding(dp(8), 0, 0, 0);
         card.addView(labelView);
         card.setOnClickListener(listener);
-        addPressEffect(card);
         return card;
     }
 
@@ -2629,7 +2463,6 @@ public class MainActivity extends Activity {
                     }
                 }
             });
-            addPressEffect(option);
             themeRow.addView(option, weightParams(1f));
         }
         body.addView(themeRow);
@@ -2748,7 +2581,6 @@ public class MainActivity extends Activity {
                 refreshPlatforms[0].run();
             }
         });
-        addPressEffect(addPlatform);
         LinearLayout.LayoutParams addParams =
                 new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2853,7 +2685,6 @@ public class MainActivity extends Activity {
                 closeOverlay();
             }
         });
-        addPressEffect(cancel);
         actions.addView(cancel, weightParams(1f));
 
         TextView confirm = text("Mark Applied", 14, Color.WHITE, true, false);
@@ -2873,7 +2704,6 @@ public class MainActivity extends Activity {
                 }, 160);
             }
         });
-        addPressEffect(confirm);
         LinearLayout.LayoutParams confirmParams = weightParams(1.4f);
         confirmParams.setMarginStart(dp(10));
         actions.addView(confirm, confirmParams);
@@ -2906,7 +2736,6 @@ public class MainActivity extends Activity {
                 closeOverlay();
             }
         });
-        addPressEffect(keep);
         actions.addView(keep, weightParams(1f));
 
         TextView remove = text("Remove", 13, Color.WHITE, true, false);
@@ -2920,11 +2749,10 @@ public class MainActivity extends Activity {
                 jobs.remove(job);
                 saveJobs();
                 closeOverlay();
-                renderAll(false);
+                renderAll();
                 showToast("Entry removed", previous);
             }
         });
-        addPressEffect(remove);
         LinearLayout.LayoutParams removeParams = weightParams(1f);
         removeParams.setMarginStart(dp(8));
         actions.addView(remove, removeParams);
@@ -3059,7 +2887,7 @@ public class MainActivity extends Activity {
             }
             saveJobs();
             closeOverlay();
-            renderAll(true);
+            renderAll();
             showToast("Imported " + jobs.size() + " entries", previous);
         } catch (Exception e) {
             showToast("Invalid JSON backup file", null);
