@@ -373,18 +373,26 @@ public class MainActivity extends Activity {
     // ---------- splash ----------
 
     private FrameLayout buildSplash() {
-        // The icon sits at the exact centre of the screen, matching the
-        // system splash screen, so the handover has no jump in position
-        // or background colour. Title fades in below it.
+        // Mirrors the Android 12 system splash exactly: a 160dp terracotta
+        // circle at the centre with the figure (adaptive-icon foreground,
+        // drawn inside the safe zone) on a 240dp canvas, so the whole
+        // figure is visible and the handover has no jump. Title below.
         FrameLayout layout = new FrameLayout(this);
         layout.setBackgroundColor(p.paper);
 
+        View circle = new View(this);
+        circle.setBackground(rounded(Color.parseColor("#C2410C"), 0, 999));
+        FrameLayout.LayoutParams circleParams =
+                new FrameLayout.LayoutParams(dp(160), dp(160));
+        circleParams.gravity = Gravity.CENTER;
+        layout.addView(circle, circleParams);
+
         ImageView icon = new ImageView(this);
         icon.setId(1);
-        icon.setImageResource(R.drawable.splash_icon);
+        icon.setImageResource(R.drawable.ic_launcher_foreground);
         icon.setContentDescription("JobHunt");
         FrameLayout.LayoutParams iconParams =
-                new FrameLayout.LayoutParams(dp(112), dp(112));
+                new FrameLayout.LayoutParams(dp(240), dp(240));
         iconParams.gravity = Gravity.CENTER;
         layout.addView(icon, iconParams);
 
@@ -395,8 +403,8 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         titleParams.gravity = Gravity.CENTER;
-        // Below the centred icon: half the icon + gap + half the title.
-        title.setTranslationY(dp(56 + 22 + 21));
+        // Below the centred circle: half the circle + gap + half the title.
+        title.setTranslationY(dp(80 + 20 + 21));
         layout.addView(title, titleParams);
         return layout;
     }
@@ -404,8 +412,8 @@ public class MainActivity extends Activity {
     private void animateSplashIn() {
         View title = splash.findViewById(2);
         title.setAlpha(0f);
-        title.setTranslationY(dp(56 + 22 + 21 + 10));
-        title.animate().alpha(1f).translationY(dp(56 + 22 + 21))
+        title.setTranslationY(dp(80 + 20 + 21 + 10));
+        title.animate().alpha(1f).translationY(dp(80 + 20 + 21))
                 .setStartDelay(140).setDuration(480).start();
     }
 
