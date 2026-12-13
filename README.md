@@ -29,7 +29,7 @@ Requirements: JDK 17, Android SDK platform 34 and build-tools 34.0.0, and
 Python 3 with Pillow (used once to generate the launcher icons).
 
 ```sh
-./build.sh
+bash build.sh
 ```
 
 This compiles the Java sources with `aapt2`/`javac`/`d8`, signs with a debug
