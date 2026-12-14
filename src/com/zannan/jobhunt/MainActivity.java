@@ -99,6 +99,7 @@ public class MainActivity extends Activity {
     private FrameLayout.LayoutParams dockParams;
     private FrameLayout.LayoutParams fabParams;
     private FrameLayout.LayoutParams toastParams;
+    private View topShade;
     private ScrollView settingsScroll;
     private LinearLayout dock;
     private View fab;
@@ -354,6 +355,12 @@ public class MainActivity extends Activity {
                     settingsContainer.setPadding(dp(16), topInsetPx + dp(22),
                             dp(16), bottomInsetPx + dp(96));
                 }
+                if (topShade != null) {
+                    FrameLayout.LayoutParams shadeParams =
+                            (FrameLayout.LayoutParams) topShade.getLayoutParams();
+                    shadeParams.height = topInsetPx + dp(20);
+                    topShade.setLayoutParams(shadeParams);
+                }
                 return insets;
             }
         });
@@ -366,6 +373,39 @@ public class MainActivity extends Activity {
         root.addView(mainLayout, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // Slight shade at the ends: white in light theme, black in dark.
+        // At the top it covers the status bar section and fades a
+        // little below it, so the
+        // search bar and Settings text stay fully visible; at the
+        // bottom it fades over content scrolling under the dock.
+        int shade = darkTheme ? Color.BLACK : Color.WHITE;
+        topShade = new View(this);
+        topShade.setBackground(new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.argb(242, Color.red(shade),
+                        Color.green(shade), Color.blue(shade)),
+                        Color.argb(0, Color.red(shade),
+                                Color.green(shade), Color.blue(shade))}));
+        topShade.setClickable(false);
+        FrameLayout.LayoutParams topShadeParams = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(28));
+        topShadeParams.gravity = Gravity.TOP;
+        root.addView(topShade, topShadeParams);
+
+        View bottomShade = new View(this);
+        bottomShade.setBackground(new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.argb(0, Color.red(shade),
+                        Color.green(shade), Color.blue(shade)),
+                        Color.argb(242, Color.red(shade),
+                                Color.green(shade), Color.blue(shade))}));
+        bottomShade.setClickable(false);
+        FrameLayout.LayoutParams bottomShadeParams =
+                new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, dp(140));
+        bottomShadeParams.gravity = Gravity.BOTTOM;
+        root.addView(bottomShade, bottomShadeParams);
 
         fab = buildFab();
         fabParams = new FrameLayout.LayoutParams(dp(56), dp(56));
