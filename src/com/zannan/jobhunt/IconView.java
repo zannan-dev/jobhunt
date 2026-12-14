@@ -192,6 +192,10 @@ public class IconView extends View {
         } else if (name.equals("undo")) {
             poly(8, 6, 4, 10, 8, 14);
             arc(4, 8, 20, 22, 180, 170);
+        } else if (name.equals("home")) {
+            poly(3.5f, 11, 12, 3.5f, 20.5f, 11);
+            poly(6, 9.5f, 6, 20.5f, 18, 20.5f, 18, 9.5f);
+            poly(10, 20.5f, 10, 14.5f, 14, 14.5f, 14, 20.5f);
         } else if (name.equals("gear")) {
             circle(12, 12, 3.2f);
             for (int k = 0; k < 8; k++) {

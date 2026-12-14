@@ -71,7 +71,9 @@ public class MainActivity extends Activity {
     private final List<Job> jobs = new ArrayList<>();
     private final List<String> platforms = new ArrayList<>();
     private final List<Job> filtered = new ArrayList<>();
-    private String activeTab = "apply";
+    private String activeTab = "all";
+    // Multi-select category filters under the search bar; empty = show all.
+    private final List<String> selectedCategories = new ArrayList<>();
     private String searchQuery = "";
     private boolean staleOnly = false;
     private List<Job> undoSnapshot = null;
@@ -80,6 +82,7 @@ public class MainActivity extends Activity {
     private FrameLayout root;
     private LinearLayout mainLayout;
     private LinearLayout headerLayout;
+    private LinearLayout categoryRow;
     private TextView staleBadge;
     private LinearLayout staleButton;
     private EditText searchInput;
@@ -427,9 +430,14 @@ public class MainActivity extends Activity {
         headerLayout = column();
         headerLayout.setBackground(rounded(
                 p.card, p.hairline, 24));
-        headerLayout.setPadding(dp(12), dp(10), dp(12), dp(10));
-        // Search only: no JobHunt icon or title in the app bar.
+        headerLayout.setPadding(dp(12), dp(10), dp(12), dp(12));
+        // Search, then multi-select category filters with counts.
         headerLayout.addView(buildSearchRow(), matchWrap());
+        categoryRow = row();
+        LinearLayout.LayoutParams categoryParams = matchWrap();
+        categoryParams.setMargins(0, dp(10), 0, 0);
+        headerLayout.addView(categoryRow, categoryParams);
+        renderCategoryChips();
 
         return headerLayout;
     }
@@ -507,7 +515,6 @@ public class MainActivity extends Activity {
             @Override
             public void onClick(View v) {
                 staleOnly = !staleOnly;
-                if (staleOnly) activeTab = "all";
                 pendingScrollTop = true;
                 renderAll();
             }
@@ -536,6 +543,71 @@ public class MainActivity extends Activity {
         if (clock != null) clock.setIconColor(staleOnly ? p.ochre : p.secondary);
     }
 
+    /** Each lead belongs to exactly one category: Rejected wins first,
+        then Referral source, then To Apply, otherwise Follow-Up. */
+    private String categoryOf(Job job) {
+        if ("Rejected".equals(job.status)) return "rejected";
+        if (Job.isReferralSource(job.source)) return "referral";
+        if ("To Apply".equals(job.status)) return "toapply";
+        return "followup";
+    }
+
+    private void renderCategoryChips() {
+        if (categoryRow == null) return;
+        categoryRow.removeAllViews();
+        String[][] categories = {
+                {"toapply", "To Apply"},
+                {"followup", "Follow-Up"},
+                {"referral", "Referral"},
+                {"rejected", "Rejected"},
+        };
+        for (int i = 0; i < categories.length; i++) {
+            final String key = categories[i][0];
+            int count = 0;
+            for (Job job : jobs) {
+                if (categoryOf(job).equals(key)) count++;
+            }
+            boolean selected = selectedCategories.contains(key);
+            LinearLayout chip = row();
+            chip.setGravity(Gravity.CENTER);
+            chip.setMinimumHeight(dp(40));
+            chip.setPadding(dp(4), dp(6), dp(4), dp(6));
+            chip.setBackground(selected
+                    ? rounded(p.terracotta, p.terracotta, 999)
+                    : rounded(p.card, p.hairline, 999));
+            TextView label = text(categories[i][1], 11.5f,
+                    selected ? Color.WHITE : p.secondary, true, false);
+            label.setSingleLine(true);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                label.setAutoSizeTextTypeUniformWithConfiguration(
+                        9, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
+            chip.addView(label);
+            TextView countView = text(String.valueOf(count), 11.5f,
+                    selected ? Color.WHITE : p.terracotta, true, false);
+            countView.setPadding(dp(4), 0, 0, 0);
+            chip.addView(countView);
+            chip.setContentDescription(categories[i][1] + ", " + count
+                    + (selected ? ", selected" : ""));
+            addRipple(chip, 999, selected);
+            chip.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (selectedCategories.contains(key)) {
+                        selectedCategories.remove(key);
+                    } else {
+                        selectedCategories.add(key);
+                    }
+                    pendingScrollTop = true;
+                    renderAll();
+                }
+            });
+            LinearLayout.LayoutParams chipParams = weightParams(1f);
+            chipParams.setMargins(i == 0 ? 0 : dp(6), 0, 0, 0);
+            categoryRow.addView(chip, chipParams);
+        }
+    }
+
     // ---------- content, dock, fab, toast ----------
 
     private View buildContent() {
@@ -547,7 +619,7 @@ public class MainActivity extends Activity {
         listScroll.setVerticalScrollBarEnabled(false);
         listScroll.setClipToPadding(false);
         listContainer = column();
-        listContainer.setPadding(dp(16), dp(94), dp(16), dp(172));
+        listContainer.setPadding(dp(16), dp(148), dp(16), dp(172));
         listContainer.setClipToPadding(false);
         listScroll.addView(listContainer, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -573,7 +645,7 @@ public class MainActivity extends Activity {
 
         emptyContainer = column();
         emptyContainer.setGravity(Gravity.CENTER);
-        emptyContainer.setPadding(dp(16), dp(94), dp(16), dp(156));
+        emptyContainer.setPadding(dp(16), dp(148), dp(16), dp(156));
         emptyContainer.setVisibility(View.GONE);
         content.addView(emptyContainer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -632,10 +704,7 @@ public class MainActivity extends Activity {
 
     private void renderDock() {
         dock.removeAllViews();
-        dock.addView(navButton("apply", "Apply", "edit"));
-        dock.addView(navButton("followup", "Follow-Up", "clock"));
-        dock.addView(navButton("referrals", "Referrals", "users"));
-        dock.addView(navButton("all", "All", "book"));
+        dock.addView(navButton("all", "Home", "home"));
         dock.addView(navButton("settings", "Settings", "gear"));
     }
 
@@ -847,6 +916,7 @@ public class MainActivity extends Activity {
 
     private void renderAll() {
         updateStaleButton();
+        renderCategoryChips();
         renderDock();
         boolean settings = activeTab.equals("settings");
         if (headerLayout != null) {
@@ -882,7 +952,8 @@ public class MainActivity extends Activity {
         filtered.clear();
         String query = searchQuery.trim().toLowerCase(Locale.US);
         for (Job job : jobs) {
-            if (!activeTab.equals("all") && !job.stage.equals(activeTab)) continue;
+            if (!selectedCategories.isEmpty()
+                    && !selectedCategories.contains(categoryOf(job))) continue;
             if (staleOnly && !job.isStale()) continue;
             if (!query.isEmpty()) {
                 String haystack = (job.title + " " + job.company + " " + job.location
@@ -918,7 +989,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        boolean hasFilters = !query.isEmpty() || staleOnly;
+        boolean hasFilters = !query.isEmpty() || staleOnly
+                || !selectedCategories.isEmpty();
         if (filtered.isEmpty()) {
             listScroll.setVisibility(View.GONE);
             emptyContainer.setVisibility(View.VISIBLE);
@@ -936,24 +1008,12 @@ public class MainActivity extends Activity {
         String icon;
         if (hasFilters) {
             title = "No matching leads";
-            body = "Try clearing your search or status filters to see all entries in this section.";
+            body = "Try clearing your search or category filters to see all entries.";
             icon = "search";
-        } else if (activeTab.equals("apply")) {
-            title = "Nothing queued to apply today";
-            body = "Tap the + button below whenever you spot a new role to save and track.";
-            icon = "edit";
-        } else if (activeTab.equals("followup")) {
-            title = "No pending follow-ups";
-            body = "Applications you mark as applied or awaiting a reply will appear right here.";
-            icon = "clock";
-        } else if (activeTab.equals("referrals")) {
-            title = "No referrals or contacts yet";
-            body = "Log recruiters, hiring managers, and referral leads using the + button below.";
-            icon = "users";
         } else {
             title = "Your JobHunt Ledger Is Empty";
             body = "Tap the + button below to log your first application, recruiter contact, or referral lead.";
-            icon = "book";
+            icon = "home";
         }
 
         LinearLayout card = column();
@@ -995,6 +1055,7 @@ public class MainActivity extends Activity {
                 public void onClick(View v) {
                     searchQuery = "";
                     staleOnly = false;
+                    selectedCategories.clear();
                     if (searchInput != null) searchInput.setText("");
                     renderAll();
                 }
@@ -1671,14 +1732,20 @@ public class MainActivity extends Activity {
             selectedSource[0] = existing.source;
         } else if (existing != null && existing.stage.equals("referrals")) {
             selectedSource[0] = "Referral";
-        } else if (existing == null && activeTab.equals("referrals")) {
+        } else if (existing == null && selectedCategories.size() == 1
+                && selectedCategories.contains("referral")) {
             selectedSource[0] = "Referral";
         } else if (existing == null && !platforms.isEmpty()) {
             selectedSource[0] = platforms.get(0);
         }
         final String[] selectedStatus = new String[]{
                 existing != null ? existing.status
-                        : (activeTab.equals("followup") ? "Applied" : "To Apply")};
+                        : (selectedCategories.size() == 1
+                                && selectedCategories.contains("followup")
+                                ? "Applied"
+                                : (selectedCategories.size() == 1
+                                        && selectedCategories.contains("rejected")
+                                        ? "Rejected" : "To Apply"))};
         boolean hasDetails = existing != null
                 && (!existing.contactName.isEmpty() || !existing.phone.isEmpty()
                 || !existing.location.isEmpty() || !existing.salary.isEmpty()
@@ -2945,7 +3012,7 @@ public class MainActivity extends Activity {
         if (overlayOpen()) {
             closeOverlay();
         } else if (activeTab.equals("settings")) {
-            setActiveTab("apply");
+            setActiveTab("all");
         } else {
             super.onBackPressed();
         }
