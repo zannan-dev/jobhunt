@@ -94,6 +94,11 @@ public class MainActivity extends Activity {
     private LinearLayout emptyContainer;
     private LinearLayout settingsContainer;
     private int topInsetPx = 0;
+    private int bottomInsetPx = 0;
+    private FrameLayout.LayoutParams headerParams;
+    private FrameLayout.LayoutParams dockParams;
+    private FrameLayout.LayoutParams fabParams;
+    private FrameLayout.LayoutParams toastParams;
     private ScrollView settingsScroll;
     private LinearLayout dock;
     private View fab;
@@ -308,30 +313,46 @@ public class MainActivity extends Activity {
             @Override
             public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
                 topInsetPx = insets.getSystemWindowInsetTop();
+                bottomInsetPx = insets.getSystemWindowInsetBottom();
                 int ime = 0;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     ime = insets.getInsets(WindowInsets.Type.ime()).bottom;
                 }
-                // No top/bottom safe-area padding; only the keyboard
-                // pushes content up. The header card itself extends
-                // behind the status bar, with its search row below the
-                // status icons.
+                // No top/bottom safe-area strips: the theme background
+                // fills behind the system bars. Only the keyboard pads
+                // the root. The header and dock keep a clear visual gap
+                // from the status bar and the gesture bar.
                 v.setPadding(0, 0, 0, ime);
-                if (headerLayout != null) {
-                    headerLayout.setPadding(dp(12), topInsetPx + dp(10),
-                            dp(12), dp(12));
+                if (headerParams != null && headerLayout != null) {
+                    headerParams.setMargins(dp(12), topInsetPx + dp(10),
+                            dp(12), 0);
+                    headerLayout.setLayoutParams(headerParams);
+                }
+                if (dockParams != null && dock != null) {
+                    dockParams.setMargins(0, 0, 0, bottomInsetPx + dp(12));
+                    dock.setLayoutParams(dockParams);
+                }
+                if (fabParams != null && fab != null) {
+                    fabParams.setMargins(0, 0, dp(16),
+                            bottomInsetPx + dp(80));
+                    fab.setLayoutParams(fabParams);
+                }
+                if (toastParams != null && toastView != null) {
+                    toastParams.setMargins(dp(16), 0, dp(16),
+                            bottomInsetPx + dp(144));
+                    toastView.setLayoutParams(toastParams);
                 }
                 if (listContainer != null) {
-                    listContainer.setPadding(dp(16), topInsetPx + dp(126),
-                            dp(16), dp(132));
+                    listContainer.setPadding(dp(16), topInsetPx + dp(146),
+                            dp(16), bottomInsetPx + dp(132));
                 }
                 if (emptyContainer != null) {
-                    emptyContainer.setPadding(dp(16), topInsetPx + dp(126),
-                            dp(16), dp(120));
+                    emptyContainer.setPadding(dp(16), topInsetPx + dp(146),
+                            dp(16), bottomInsetPx + dp(120));
                 }
                 if (settingsContainer != null) {
                     settingsContainer.setPadding(dp(16), topInsetPx + dp(22),
-                            dp(16), dp(96));
+                            dp(16), bottomInsetPx + dp(96));
                 }
                 return insets;
             }
@@ -347,23 +368,23 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
         fab = buildFab();
-        FrameLayout.LayoutParams fabParams = new FrameLayout.LayoutParams(dp(56), dp(56));
+        fabParams = new FrameLayout.LayoutParams(dp(56), dp(56));
         fabParams.gravity = Gravity.BOTTOM | Gravity.END;
-        fabParams.setMargins(0, 0, dp(16), dp(72));
+        fabParams.setMargins(0, 0, dp(16), dp(96));
         root.addView(fab, fabParams);
 
         dock = buildDock();
-        FrameLayout.LayoutParams dockParams = new FrameLayout.LayoutParams(
+        dockParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         dockParams.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        dockParams.setMargins(0, 0, 0, dp(8));
+        dockParams.setMargins(0, 0, 0, dp(28));
         root.addView(dock, dockParams);
 
         toastView = buildToast();
-        FrameLayout.LayoutParams toastParams = new FrameLayout.LayoutParams(
+        toastParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         toastParams.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        toastParams.setMargins(dp(16), 0, dp(16), dp(128));
+        toastParams.setMargins(dp(16), 0, dp(16), dp(160));
         root.addView(toastView, toastParams);
 
         overlay = new FrameLayout(this);
@@ -642,7 +663,7 @@ public class MainActivity extends Activity {
         listScroll.setVerticalScrollBarEnabled(false);
         listScroll.setClipToPadding(false);
         listContainer = column();
-        listContainer.setPadding(dp(16), dp(150), dp(16), dp(132));
+        listContainer.setPadding(dp(16), dp(170), dp(16), dp(148));
         listContainer.setClipToPadding(false);
         listScroll.addView(listContainer, new ScrollView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -668,7 +689,7 @@ public class MainActivity extends Activity {
 
         emptyContainer = column();
         emptyContainer.setGravity(Gravity.CENTER);
-        emptyContainer.setPadding(dp(16), dp(150), dp(16), dp(120));
+        emptyContainer.setPadding(dp(16), dp(170), dp(16), dp(136));
         emptyContainer.setVisibility(View.GONE);
         content.addView(emptyContainer, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
@@ -690,11 +711,11 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT));
 
         View header = buildHeader();
-        FrameLayout.LayoutParams headerParams = new FrameLayout.LayoutParams(
+        headerParams = new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         headerParams.gravity = Gravity.TOP;
-        headerParams.setMargins(dp(12), 0, dp(12), 0);
+        headerParams.setMargins(dp(12), dp(34), dp(12), 0);
         content.addView(header, headerParams);
         return content;
     }
