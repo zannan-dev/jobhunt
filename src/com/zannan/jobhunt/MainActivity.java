@@ -1807,7 +1807,7 @@ public class MainActivity extends Activity {
 
     private void addField(LinearLayout body, View field) {
         LinearLayout.LayoutParams params = matchWrap();
-        params.setMargins(0, topInsetPx + dp(16), 0, 0);
+        params.setMargins(0, dp(16), 0, 0);
         body.addView(field, params);
     }
 
