@@ -7,12 +7,21 @@ repository — no WebView, no HTML, no Capacitor.
 
 Package: `com.zannan.jobhunt` · Min SDK 24 · Target SDK 34
 
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/splash.svg" alt="JobHunt splash screen" width="240">
+  <img src="docs/screenshots/home.svg" alt="JobHunt home screen" width="240">
+  <img src="docs/screenshots/settings.svg" alt="JobHunt settings screen" width="240">
+</p>
+
 ## Features
 
-- Three tabs plus All and Settings: Apply, Follow-Up, Referrals
-- A lead's tab is derived from its source and status — source **Referral**
-  goes to Referrals; otherwise **To Apply** sits in Apply and Enquired,
-  Applied, Interviewing and Rejected sit in Follow-Up
+- Home and Settings in a compact bottom navigation bar
+- Multi-select category filters under the search bar — To Apply, Follow-Up,
+  Referral and Rejected, each with its count. A lead's category is derived
+  from its status and source: Rejected first, then Referral source, then
+  To Apply, otherwise Follow-Up (Enquired / Applied / Interviewing)
 - Source/platform selector (defaults: LinkedIn, Indeed, Referral), with
   platform names addable and deletable in Settings
 - Search, and an over-3-days overdue filter with a log-nudge action
@@ -20,8 +29,32 @@ Package: `com.zannan.jobhunt` · Min SDK 24 · Target SDK 34
 - Per-application reminders: a local notification or an alarm, per lead
 - Permanent small status-bar icon with to-apply / follow-up / overdue counts
 - JSON backup export/import (Downloads/JobHunt), undo for destructive actions
-- Light/dark appearance (System / Light / Dark), splash screen, animations
+- Light/dark appearance (System / Light / Dark), splash screen aligned with
+  the Android 12+ system splash, edge-to-edge layout with a slight shade at
+  the top and bottom ends
 - Everything is stored offline on the phone; no account, no cloud
+
+## Technology
+
+- **Language & UI:** Java (no Kotlin), using only Android's built-in
+  framework. All screens are built programmatically in code — no XML
+  layouts, no Jetpack Compose, no AndroidX libraries. Icons are custom-drawn
+  with Android Canvas, with the standard Android ripple for touch feedback.
+  No WebView, HTML/CSS/JavaScript, Capacitor or Flutter.
+- **Data:** SharedPreferences + JSON (Android's built-in `org.json`) for
+  leads, platforms and theme. Everything stays on the phone — no server,
+  no database.
+- **Reminders:** AlarmManager + NotificationManager for per-application
+  reminders/alarms and the permanent status-bar icon.
+- **Backup:** MediaStore for exporting JSON backups to Downloads/JobHunt.
+- **Platform:** Android 12+ splash screen API, edge-to-edge window insets.
+  Min Android 7.0 (API 24), target Android 14 (API 34).
+- **Build:** manual Android SDK pipeline — `aapt2` → `javac` (JDK 17) →
+  `d8` → `zipalign` → `apksigner` — no Gradle. Launcher icons are generated
+  by a small Python (Pillow) script from the brand mark. Debug-signed for
+  sideloading; a Play Store release would need a release signing key.
+- The APK is about 150 KB because no framework is bundled — it is just the
+  app on top of Android itself.
 
 ## Build
 
@@ -44,6 +77,7 @@ committed; `build.sh` regenerates them when missing.
 
 - `src/com/zannan/jobhunt/` — native Java sources (programmatic views)
 - `res/` — manifest resources, themes, adaptive icon, status-bar icon
+- `docs/screenshots/` — README screenshots
 - `AndroidManifest.xml`
 - `build.sh` — manual build pipeline (no Gradle)
 - `generate_icons.py` — renders the brand mark to icon PNGs
