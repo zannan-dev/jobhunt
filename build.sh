@@ -57,8 +57,8 @@ mkdir -p "$BUILD/gen" "$BUILD/classes" "$BUILD/dex" "$(dirname "$OUT")"
   --java "$BUILD/gen" \
   --min-sdk-version 24 \
   --target-sdk-version 34 \
-  --version-code 32 \
-  --version-name 5.9 \
+  --version-code 33 \
+  --version-name 5.10 \
   "$BUILD/compiled.zip"
 
 find "$PROJECT/src" "$BUILD/gen" -name '*.java' > "$BUILD/sources.txt"
