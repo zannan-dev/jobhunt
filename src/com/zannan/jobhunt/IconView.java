@@ -192,6 +192,14 @@ public class IconView extends View {
         } else if (name.equals("undo")) {
             poly(8, 6, 4, 10, 8, 14);
             arc(4, 8, 20, 22, 180, 170);
+        } else if (name.equals("mail")) {
+            rect(3, 5.5f, 21, 18.5f, 2);
+            poly(3.5f, 7, 12, 13.5f, 20.5f, 7);
+        } else if (name.equals("globe")) {
+            circle(12, 12, 9);
+            line(3, 12, 21, 12);
+            arc(8.5f, 3, 15.5f, 21, 90, 180);
+            arc(8.5f, 3, 15.5f, 21, 270, 180);
         } else if (name.equals("home")) {
             poly(3.5f, 11, 12, 3.5f, 20.5f, 11);
             poly(6, 9.5f, 6, 20.5f, 18, 20.5f, 18, 9.5f);

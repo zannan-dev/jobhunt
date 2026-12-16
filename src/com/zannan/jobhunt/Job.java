@@ -17,6 +17,7 @@ public class Job {
     public String salary;
     public String contactName;
     public String phone;
+    public String email = "";
     public String link;
     public String notes;
     public long updatedAt;
@@ -45,6 +46,7 @@ public class Job {
         j.salary = salary;
         j.contactName = contactName;
         j.phone = phone;
+        j.email = email;
         j.link = link;
         j.notes = notes;
         j.updatedAt = updatedAt;
@@ -72,6 +74,7 @@ public class Job {
             o.put("salary", salary);
             o.put("contactName", contactName);
             o.put("phone", phone);
+            o.put("email", email);
             o.put("link", link);
             o.put("notes", notes);
             o.put("updatedAt", updatedAt);
@@ -144,6 +147,7 @@ public class Job {
         j.salary = item.optString("salary", "").trim();
         j.contactName = item.optString("contactName", "").trim();
         j.phone = item.optString("phone", "").trim();
+        j.email = item.optString("email", "").trim();
         j.link = item.optString("link", "").trim();
         j.notes = item.optString("notes", "").trim();
         long updated = item.optLong("updatedAt", 0);

@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -19,6 +20,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.ContactsContract;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.InputType;
@@ -62,6 +64,7 @@ import java.util.Map;
 public class MainActivity extends Activity {
 
     private static final int IMPORT_REQUEST = 4201;
+    private static final int CONTACT_REQUEST = 4202;
     private static final long SPLASH_MIN_MS = 1150;
 
     private Palette p;
@@ -100,6 +103,8 @@ public class MainActivity extends Activity {
     private FrameLayout.LayoutParams fabParams;
     private FrameLayout.LayoutParams toastParams;
     private View topShade;
+    private EditText pendingContactInput;
+    private EditText pendingPhoneInput;
     private ScrollView settingsScroll;
     private LinearLayout dock;
     private View fab;
@@ -1042,7 +1047,7 @@ public class MainActivity extends Activity {
             if (staleOnly && !job.isStale()) continue;
             if (!query.isEmpty()) {
                 String haystack = (job.title + " " + job.company + " " + job.location
-                        + " " + job.salary + " " + job.contactName + " " + job.phone
+                        + " " + job.salary + " " + job.contactName + " " + job.phone + " " + job.email
                         + " " + job.status + " " + job.source + " " + job.notes)
                         .toLowerCase(Locale.US);
                 if (!haystack.contains(query)) continue;
@@ -1303,8 +1308,16 @@ public class MainActivity extends Activity {
         chips.setPadding(0, dp(10), 0, 0);
         boolean hasChips = false;
         if (!job.source.isEmpty()) {
-            chips.addView(metaPill("link", job.source,
-                    p.terracottaSoft, p.terracotta, p.terracottaBorder, true));
+            LinearLayout sourcePill = row();
+            sourcePill.setGravity(Gravity.CENTER_VERTICAL);
+            sourcePill.setBackground(rounded(p.subtle, p.hairline, 7));
+            sourcePill.setPadding(dp(8), dp(4), dp(8), dp(4));
+            sourcePill.addView(platformIcon(job.source, p.secondary, 12));
+            TextView sourceLabel = text(job.source, 11, p.secondary,
+                    true, false);
+            sourceLabel.setPadding(dp(5), 0, 0, 0);
+            sourcePill.addView(sourceLabel);
+            chips.addView(sourcePill);
             hasChips = true;
         }
         if (!job.salary.isEmpty()) {
@@ -1380,7 +1393,7 @@ public class MainActivity extends Activity {
         FlowLayout actions = new FlowLayout(this, dp(6), dp(6));
         if (phone.valid) {
             final String digits = phone.digits;
-            actions.addView(actionButton("chat", "WhatsApp", p.sage, Color.WHITE, 0,
+            actions.addView(actionButton("chat", "Chat", p.sage, Color.WHITE, 0,
                     new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
@@ -1402,6 +1415,16 @@ public class MainActivity extends Activity {
                         public void onClick(View v) {
                             recordContactTouch(job.id);
                             openExternal("tel:+" + digits);
+                        }
+                    }));
+        }
+        if (job.email.contains("@")) {
+            actions.addView(actionButton("mail", "Email", p.subtle, p.ink,
+                    p.hairline, new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            recordContactTouch(job.id);
+                            openGmail(job);
                         }
                     }));
         }
@@ -1465,6 +1488,35 @@ public class MainActivity extends Activity {
 
         content.addView(footer);
         return card;
+    }
+
+    /** Opens Gmail compose with recipient and subject filled in.
+        Falls back to any mail app when Gmail is not installed. */
+    private void openGmail(Job job) {
+        String subject = "Application for " + job.title
+                + (job.company.isEmpty() ? "" : " at " + job.company);
+        String body = "Hello"
+                + (job.contactName.isEmpty() ? "" : " " + job.contactName)
+                + ",\n\nI am writing regarding the " + job.title
+                + " position"
+                + (job.company.isEmpty() ? "" : " at " + job.company)
+                + ".\n\n";
+        Intent intent = new Intent(Intent.ACTION_SENDTO,
+                Uri.parse("mailto:" + Uri.encode(job.email)));
+        intent.putExtra(Intent.EXTRA_SUBJECT, subject);
+        intent.putExtra(Intent.EXTRA_TEXT, body);
+        intent.setPackage("com.google.android.gm");
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            intent.setPackage(null);
+            try {
+                startActivity(intent);
+            } catch (Exception e2) {
+                Toast.makeText(this, "No mail app found",
+                        Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void openExternal(String url) {
@@ -1833,6 +1885,7 @@ public class MainActivity extends Activity {
                                         ? "Rejected" : "To Apply"))};
         boolean hasDetails = existing != null
                 && (!existing.contactName.isEmpty() || !existing.phone.isEmpty()
+                || !existing.email.isEmpty()
                 || !existing.location.isEmpty() || !existing.salary.isEmpty()
                 || !existing.link.isEmpty() || !existing.notes.isEmpty());
 
@@ -2305,7 +2358,47 @@ public class MainActivity extends Activity {
                 existing == null ? "" : existing.phone,
                 InputType.TYPE_CLASS_PHONE, false,
                 android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
-        addField(details, labeledField("Phone / WhatsApp", phoneInput));
+        LinearLayout phoneField = column();
+        TextView phoneLabel = text("Phone / WhatsApp", 12, p.secondary,
+                true, false);
+        phoneLabel.setLetterSpacing(0.03f);
+        phoneLabel.setPadding(dp(2), 0, 0, dp(6));
+        phoneField.addView(phoneLabel);
+        LinearLayout phoneRow = row();
+        phoneRow.addView(phoneInput, weightParams(1f));
+        LinearLayout contactButton = column();
+        contactButton.setGravity(Gravity.CENTER);
+        contactButton.setBackground(rounded(p.card, p.hairline, 12));
+        contactButton.setContentDescription("Choose from contacts");
+        addRipple(contactButton, 12);
+        IconView contactIcon = new IconView(this, "user", p.terracotta, 2f);
+        contactButton.addView(contactIcon,
+                new LinearLayout.LayoutParams(dp(18), dp(18)));
+        TextView contactLabel = text("Contacts", 9.5f, p.secondary,
+                true, false);
+        contactLabel.setPadding(0, dp(2), 0, 0);
+        contactButton.addView(contactLabel);
+        contactButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                pendingContactInput = contactInput;
+                pendingPhoneInput = phoneInput;
+                Intent pick = new Intent(Intent.ACTION_PICK,
+                        ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
+                try {
+                    startActivityForResult(pick, CONTACT_REQUEST);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "No contacts app found", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        LinearLayout.LayoutParams contactParams =
+                new LinearLayout.LayoutParams(dp(64), dp(52));
+        contactParams.setMarginStart(dp(8));
+        phoneRow.addView(contactButton, contactParams);
+        phoneField.addView(phoneRow);
+        addField(details, phoneField);
         final TextView phoneHelper = text(
                 "WhatsApp and call buttons appear when the number is complete.",
                 12, p.muted, false, false);
@@ -2330,6 +2423,19 @@ public class MainActivity extends Activity {
                 }
             }
         });
+
+        final EditText emailInput = formInput("e.g. hr@company.ae",
+                existing == null ? "" : existing.email,
+                InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS,
+                false, android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
+        addField(details, labeledField("Email", emailInput));
+        TextView emailHelper = text(
+                "An Email button appears on the card; tapping it opens "
+                        + "Gmail with the subject filled in.",
+                12, p.muted, false, false);
+        emailHelper.setPadding(dp(2), dp(6), 0, 0);
+        details.addView(emailHelper);
 
         final EditText locationInput = formInput("e.g. Dubai Internet City, DIFC",
                 existing == null ? "" : existing.location,
@@ -2368,7 +2474,7 @@ public class MainActivity extends Activity {
                 13.5f, p.ink, true, false);
         toggleTitle.setId(101);
         toggleText.addView(toggleTitle);
-        TextView toggleSubtitle = text("Contact, phone, location, salary, link, notes",
+        TextView toggleSubtitle = text("Contact, phone, email, location, salary, link, notes",
                 12, p.muted, false, false);
         toggleSubtitle.setPadding(0, dp(2), 0, 0);
         toggleText.addView(toggleSubtitle);
@@ -2467,6 +2573,7 @@ public class MainActivity extends Activity {
                 job.salary = salaryInput.getText().toString().trim();
                 job.contactName = contactInput.getText().toString().trim();
                 job.phone = phoneInput.getText().toString().trim();
+                job.email = emailInput.getText().toString().trim();
                 job.link = linkInput.getText().toString().trim();
                 job.notes = notesInput.getText().toString().trim();
                 job.reminderAt = reminderAt[0] > System.currentTimeMillis()
@@ -2604,19 +2711,69 @@ public class MainActivity extends Activity {
                             View.OnClickListener listener) {
         LinearLayout card = row();
         card.setGravity(Gravity.CENTER);
-        card.setBackground(rounded(p.card, p.hairline, 12));
-        card.setPadding(dp(12), dp(12), dp(12), dp(12));
+        card.setBackground(rounded(p.paper, p.hairline, 14));
+        card.setPadding(dp(12), dp(11), dp(12), dp(11));
         IconView iconView = new IconView(this, icon, color, 1.9f);
         card.addView(iconView, new LinearLayout.LayoutParams(dp(16), dp(16)));
         TextView labelView = text(label, 13, color, true, false);
         labelView.setPadding(dp(8), 0, 0, 0);
         card.addView(labelView);
-        addRipple(card, 12);
+        addRipple(card, 14);
         card.setOnClickListener(listener);
         return card;
     }
 
     /** Settings as a full nav-bar screen, not a bottom sheet. */
+    /** Small leading icon for a platform chip, matched by name like
+        Zannan's reference; unknown platforms get their first letter. */
+    private View platformIcon(String platform, int color, int sizeDp) {
+        String key = platform.trim().toLowerCase(Locale.US);
+        String icon = null;
+        if (key.contains("referral") || key.contains("contact")) icon = "user";
+        else if (key.contains("mail")) icon = "mail";
+        else if (key.contains("whatsapp")) icon = "chat";
+        else if (key.contains("website") || key.contains("web")
+                || key.contains("site")) icon = "globe";
+        if (icon != null) {
+            IconView view = new IconView(this, icon, color, 1.9f);
+            view.setLayoutParams(new LinearLayout.LayoutParams(
+                    dp(sizeDp), dp(sizeDp)));
+            return view;
+        }
+        String glyph;
+        if (key.contains("linkedin")) glyph = "in";
+        else if (key.contains("indeed")) glyph = "i";
+        else glyph = platform.trim().isEmpty() ? "?"
+                : platform.trim().substring(0, 1).toUpperCase(Locale.US);
+        TextView view = text(glyph, sizeDp > 13 ? 11 : 9, color, true, false);
+        view.setGravity(Gravity.CENTER);
+        view.setLayoutParams(new LinearLayout.LayoutParams(
+                dp(sizeDp), dp(sizeDp)));
+        return view;
+    }
+
+    /** Boxed Settings section card, same style as the Platforms card:
+        header title on the left, small hint on the right. */
+    private LinearLayout settingsSectionCard(LinearLayout parent,
+            String title, String hint, int topMarginDp) {
+        LinearLayout card = column();
+        card.setBackground(rounded(p.card, p.hairline, 18));
+        card.setPadding(dp(14), dp(14), dp(14), dp(14));
+        LinearLayout.LayoutParams cardParams = matchWrap();
+        cardParams.setMargins(0, dp(topMarginDp), 0, 0);
+        parent.addView(card, cardParams);
+        LinearLayout header = row();
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.addView(text(title, 15, p.ink, true, false));
+        View spacer = new View(this);
+        header.addView(spacer, weightParams(1f));
+        if (hint != null && !hint.isEmpty()) {
+            header.addView(text(hint, 12.5f, p.muted, false, false));
+        }
+        card.addView(header, matchWrap());
+        return card;
+    }
+
     private LinearLayout buildSettingsBody() {
         LinearLayout body = column();
         body.setPadding(dp(2), 0, dp(2), dp(8));
@@ -2628,13 +2785,12 @@ public class MainActivity extends Activity {
         subheading.setPadding(0, dp(3), 0, 0);
         body.addView(subheading);
 
-        // Appearance / theme switcher
-        TextView appearanceLabel = text("Appearance", 13, p.ink, true, false);
-        appearanceLabel.setPadding(dp(2), dp(24), 0, dp(8));
-        body.addView(appearanceLabel);
+        // Appearance / theme switcher, boxed like Platforms
+        LinearLayout appearanceCard = settingsSectionCard(body,
+                "Appearance", "Theme", 18);
 
         LinearLayout themeRow = row();
-        themeRow.setBackground(rounded(p.subtle, p.hairline, 13));
+        themeRow.setBackground(rounded(p.paper, p.hairline, 12));
         themeRow.setPadding(dp(4), dp(4), dp(4), dp(4));
         final String[] modes = {"system", "light", "dark"};
         final String[] modeLabels = {"System", "Light", "Dark"};
@@ -2644,7 +2800,7 @@ public class MainActivity extends Activity {
             TextView option = text(modeLabels[i], 13,
                     selected ? Color.WHITE : p.secondary, true, false);
             option.setGravity(Gravity.CENTER);
-            option.setMinHeight(dp(44));
+            option.setMinHeight(dp(40));
             option.setBackground(selected
                     ? rounded(p.terracotta, 0, 10) : null);
             addRipple(option, 10, selected);
@@ -2658,74 +2814,99 @@ public class MainActivity extends Activity {
             });
             themeRow.addView(option, weightParams(1f));
         }
-        body.addView(themeRow);
+        LinearLayout.LayoutParams themeRowParams = matchWrap();
+        themeRowParams.setMargins(0, dp(10), 0, 0);
+        appearanceCard.addView(themeRow, themeRowParams);
 
         TextView themeHint = text("System follows your phone's light/dark setting.",
                 12, p.muted, false, false);
         themeHint.setPadding(dp(2), dp(8), 0, 0);
-        body.addView(themeHint);
+        appearanceCard.addView(themeHint);
 
-        // Platforms / sources for the add-lead Source selector. Add and
-        // delete update this list in place; the sheet never reopens.
-        TextView platformsLabel = text("Platforms", 13, p.ink, true, false);
-        platformsLabel.setPadding(dp(2), dp(18), 0, dp(6));
-        body.addView(platformsLabel);
+        // Platforms / sources for the add-lead Source selector, styled
+        // after Zannan's reference: one card, header with count badge,
+        // icon chips with x, and the add row always visible.
+        LinearLayout platformsCard = column();
+        platformsCard.setBackground(rounded(p.card, p.hairline, 18));
+        platformsCard.setPadding(dp(14), dp(14), dp(14), dp(14));
+        LinearLayout.LayoutParams platformsCardParams = matchWrap();
+        platformsCardParams.setMargins(0, dp(14), 0, 0);
+        body.addView(platformsCard, platformsCardParams);
 
-        TextView platformsHint = text(
-                "Source options for new leads. Referral goes to the Referrals tab.",
-                12, p.muted, false, false);
-        platformsHint.setPadding(dp(2), 0, 0, dp(8));
-        body.addView(platformsHint);
+        LinearLayout platformsHeader = row();
+        platformsHeader.setGravity(Gravity.CENTER_VERTICAL);
+        TextView platformsLabel = text("Platforms", 15, p.ink, true, false);
+        platformsHeader.addView(platformsLabel);
+        final TextView platformsCount = text(
+                String.valueOf(platforms.size()), 12, p.muted, true, false);
+        platformsCount.setGravity(Gravity.CENTER);
+        platformsCount.setBackground(rounded(p.subtle, p.hairline, 8));
+        platformsCount.setPadding(dp(7), dp(2), dp(7), dp(2));
+        LinearLayout.LayoutParams countParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        countParams.setMarginStart(dp(8));
+        platformsHeader.addView(platformsCount, countParams);
+        View headerSpacer = new View(this);
+        platformsHeader.addView(headerSpacer, weightParams(1f));
+        TextView platformsHint = text("Tap \u00d7 to remove", 12.5f,
+                p.muted, false, false);
+        platformsHeader.addView(platformsHint);
+        platformsCard.addView(platformsHeader, matchWrap());
 
-        final LinearLayout platformList = column();
-        platformList.setBackground(rounded(p.card, p.hairline, 14));
-        platformList.setPadding(dp(4), dp(4), dp(4), dp(4));
-        body.addView(platformList);
+        final FlowLayout platformChips = new FlowLayout(this, dp(6), dp(6));
+        LinearLayout.LayoutParams chipsParams = matchWrap();
+        chipsParams.setMargins(0, dp(10), 0, 0);
+        platformsCard.addView(platformChips, chipsParams);
 
         final Runnable[] refreshPlatforms = new Runnable[1];
         refreshPlatforms[0] = new Runnable() {
             @Override
             public void run() {
-                platformList.removeAllViews();
+                platformsCount.setText(String.valueOf(platforms.size()));
+                platformChips.removeAllViews();
+                for (int i = 0; i < platforms.size(); i++) {
+                    final String platform = platforms.get(i);
+                    LinearLayout chip = row();
+                    chip.setGravity(Gravity.CENTER_VERTICAL);
+                    chip.setMinimumHeight(dp(36));
+                    chip.setBackground(rounded(p.paper, p.hairline, 999));
+                    chip.setPadding(dp(11), dp(4), dp(5), dp(4));
+                    chip.addView(platformIcon(platform, p.ink, 15));
+                    TextView label = text(platform, 13, p.ink, true, false);
+                    label.setSingleLine(true);
+                    label.setPadding(dp(6), 0, 0, 0);
+                    chip.addView(label);
+                    LinearLayout delete = new LinearLayout(MainActivity.this);
+                    delete.setGravity(Gravity.CENTER);
+                    delete.setContentDescription("Delete " + platform);
+                    addRipple(delete, 999);
+                    IconView deleteIcon = new IconView(MainActivity.this,
+                            "x", p.muted, 2f);
+                    delete.addView(deleteIcon,
+                            new LinearLayout.LayoutParams(dp(11), dp(11)));
+                    delete.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            platforms.remove(platform);
+                            savePlatforms();
+                            refreshPlatforms[0].run();
+                        }
+                    });
+                    LinearLayout.LayoutParams deleteParams =
+                            new LinearLayout.LayoutParams(dp(24), dp(24));
+                    deleteParams.setMarginStart(dp(3));
+                    chip.addView(delete, deleteParams);
+                    platformChips.addView(chip, new ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
                 if (platforms.isEmpty()) {
                     TextView empty = text("No platforms yet. Add one below.",
                             12.5f, p.muted, false, false);
-                    empty.setPadding(dp(10), dp(10), dp(10), dp(10));
-                    platformList.addView(empty);
-                    return;
-                }
-                for (int i = 0; i < platforms.size(); i++) {
-                    final String platform = platforms.get(i);
-                    if (i > 0) {
-                        View divider = new View(MainActivity.this);
-                        divider.setBackgroundColor(p.hairline);
-                        LinearLayout.LayoutParams dividerParams =
-                                new LinearLayout.LayoutParams(
-                                        ViewGroup.LayoutParams.MATCH_PARENT, 1);
-                        dividerParams.setMarginStart(dp(10));
-                        platformList.addView(divider, dividerParams);
-                    }
-                    LinearLayout item = row();
-                    item.setPadding(dp(10), dp(2), dp(2), dp(2));
-                    item.setMinimumHeight(dp(44));
-                    TextView label = text(platform, 13.5f, p.ink, true, false);
-                    label.setSingleLine(true);
-                    label.setEllipsize(
-                            android.text.TextUtils.TruncateAt.END);
-                    item.addView(label, weightParams(1f));
-                    LinearLayout delete = iconButton("trash", p.crimson,
-                            0, 0, "Delete " + platform,
-                            new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    platforms.remove(platform);
-                                    savePlatforms();
-                                    refreshPlatforms[0].run();
-                                }
-                            });
-                    item.addView(delete,
-                            new LinearLayout.LayoutParams(dp(38), dp(38)));
-                    platformList.addView(item, matchWrap());
+                    platformChips.addView(empty, new ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
             }
         };
@@ -2733,20 +2914,43 @@ public class MainActivity extends Activity {
 
         LinearLayout addPlatformRow = row();
         addPlatformRow.setGravity(Gravity.CENTER_VERTICAL);
-        final EditText platformInput = formInput("New platform name", "",
+        LinearLayout inputWrap = row();
+        inputWrap.setGravity(Gravity.CENTER_VERTICAL);
+        inputWrap.setBackground(rounded(p.paper, p.hairline, 14));
+        inputWrap.setPadding(dp(13), 0, dp(6), 0);
+        IconView plusIcon = new IconView(this, "plus", p.muted, 2f);
+        inputWrap.addView(plusIcon,
+                new LinearLayout.LayoutParams(dp(15), dp(15)));
+        final EditText platformInput = formInput("New platform name...", "",
                 InputType.TYPE_CLASS_TEXT
                         | InputType.TYPE_TEXT_FLAG_CAP_WORDS, false,
                 android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
-        platformInput.setMinHeight(dp(46));
+        platformInput.setBackgroundColor(Color.TRANSPARENT);
+        platformInput.setMinHeight(0);
         platformInput.setTextSize(14);
-        platformInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        addPlatformRow.addView(platformInput, weightParams(1f));
+        platformInput.setPadding(dp(9), 0, dp(8), 0);
+        final LinearLayout focusWrap = inputWrap;
+        platformInput.setOnFocusChangeListener(
+                new View.OnFocusChangeListener() {
+                    @Override
+                    public void onFocusChange(View v, boolean hasFocus) {
+                        focusWrap.setBackground(rounded(p.paper,
+                                hasFocus ? p.terracotta : p.hairline, 14));
+                    }
+                });
+        platformInput.setGravity(Gravity.CENTER_VERTICAL);
+        inputWrap.addView(platformInput, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        addPlatformRow.addView(inputWrap, new LinearLayout.LayoutParams(
+                0, dp(48), 1f));
+
         TextView addPlatform = text("Add", 14, Color.WHITE, true, false);
         addPlatform.setGravity(Gravity.CENTER);
-        addPlatform.setMinHeight(dp(46));
-        addPlatform.setBackground(rounded(p.terracotta, 0, 12));
-        addRipple(addPlatform, 12, true);
-        addPlatform.setPadding(dp(16), dp(10), dp(16), dp(10));
+        addPlatform.setMinWidth(dp(72));
+        addPlatform.setTextSize(14);
+        addPlatform.setBackground(rounded(p.terracotta, 0, 14));
+        addRipple(addPlatform, 14, true);
+        addPlatform.setPadding(dp(16), 0, dp(16), 0);
         addPlatform.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -2772,29 +2976,29 @@ public class MainActivity extends Activity {
                 platforms.add(name);
                 savePlatforms();
                 platformInput.setText("");
+                hideKeyboard();
                 refreshPlatforms[0].run();
             }
         });
         LinearLayout.LayoutParams addParams =
                 new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT);
+                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(48));
         addParams.setMarginStart(dp(10));
         addPlatformRow.addView(addPlatform, addParams);
         LinearLayout.LayoutParams addRowParams = matchWrap();
-        addRowParams.setMargins(0, dp(8), 0, 0);
-        body.addView(addPlatformRow, addRowParams);
+        addRowParams.setMargins(0, dp(10), 0, 0);
+        platformsCard.addView(addPlatformRow, addRowParams);
 
-        // Backup
-        TextView backupLabel = text("Backup", 13, p.ink, true, false);
-        backupLabel.setPadding(dp(2), dp(22), 0, dp(8));
-        body.addView(backupLabel);
+        // Backup, boxed like Platforms
+        LinearLayout backupSection = settingsSectionCard(body,
+                "Backup", "Offline", 14);
 
         TextView intro = text("Your leads are stored offline on this phone. "
                 + "Export a backup file to keep them safe or move to another phone.",
-                13, p.secondary, false, false);
+                12.5f, p.secondary, false, false);
         intro.setLineSpacing(dp(3), 1f);
-        body.addView(intro);
+        intro.setPadding(0, dp(8), 0, 0);
+        backupSection.addView(intro);
 
         View exportCard = backupCard("download", "Export Backup", p.terracotta,
                 new View.OnClickListener() {
@@ -2804,8 +3008,8 @@ public class MainActivity extends Activity {
                     }
                 });
         LinearLayout.LayoutParams exportParams = matchWrap();
-        exportParams.setMargins(0, dp(14), 0, 0);
-        body.addView(exportCard, exportParams);
+        exportParams.setMargins(0, dp(12), 0, 0);
+        backupSection.addView(exportCard, exportParams);
 
         View importCard = backupCard("upload", "Import Backup", p.ink,
                 new View.OnClickListener() {
@@ -2825,15 +3029,15 @@ public class MainActivity extends Activity {
                     }
                 });
         LinearLayout.LayoutParams importParams = matchWrap();
-        importParams.setMargins(0, dp(10), 0, 0);
-        body.addView(importCard, importParams);
+        importParams.setMargins(0, dp(8), 0, 0);
+        backupSection.addView(importCard, importParams);
 
         TextView note = text("Exports save to Downloads/JobHunt. "
                 + "Importing replaces the leads currently in the app.",
                 12, p.muted, false, false);
         note.setLineSpacing(dp(3), 1f);
-        note.setPadding(0, dp(14), 0, 0);
-        body.addView(note);
+        note.setPadding(0, dp(10), 0, 0);
+        backupSection.addView(note);
         return body;
     }
 
@@ -3039,6 +3243,35 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == CONTACT_REQUEST) {
+            if (resultCode == RESULT_OK && data != null
+                    && data.getData() != null) {
+                Cursor cursor = null;
+                try {
+                    cursor = getContentResolver().query(data.getData(),
+                            new String[]{
+                                    ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                                    ContactsContract.CommonDataKinds.Phone.NUMBER},
+                            null, null, null);
+                    if (cursor != null && cursor.moveToFirst()) {
+                        String name = cursor.getString(0);
+                        String number = cursor.getString(1);
+                        if (pendingContactInput != null && name != null
+                                && !name.trim().isEmpty()) {
+                            pendingContactInput.setText(name.trim());
+                        }
+                        if (pendingPhoneInput != null && number != null
+                                && !number.trim().isEmpty()) {
+                            pendingPhoneInput.setText(number.trim());
+                        }
+                    }
+                } catch (Exception ignored) {
+                } finally {
+                    if (cursor != null) cursor.close();
+                }
+            }
+            return;
+        }
         if (requestCode != IMPORT_REQUEST || resultCode != RESULT_OK
                 || data == null || data.getData() == null) {
             return;
